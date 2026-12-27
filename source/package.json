@@ -1,0 +1,20 @@
+{
+  "name": "deskmark",
+  "version": "0.1.0",
+  "private": true,
+  "description": "圈选匣子 — 全局桌面元素标注与跨 Agent 投递",
+  "license": "UNLICENSED",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "check": "node tools/gate/check.cjs",
+    "check:fast": "node tools/gate/check.cjs --fast",
+    "test": "node tools/gate/check.cjs --tests-only",
+    "size": "node tools/gate/size-audit.cjs",
+    "impact": "node tools/gate/impact.cjs",
+    "claim": "node tools/gate/claim.cjs",
+    "hooks:install": "node tools/gate/install-hooks.cjs",
+    "pick": "node picker/pick.cjs"
+  }
+}

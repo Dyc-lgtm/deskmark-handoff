@@ -1,0 +1,172 @@
+{
+  "schema": "deskmark.annotation/2",
+  "id": "dm-20261227-b75ddb",
+  "createdAt": "2026-12-27T12:49:19.972Z",
+  "note": "这块蓝点下去没反应，应该提交表单",
+  "intent": "fix",
+  "source": "picker",
+  "status": "sent",
+  "target": {
+    "kind": "uia",
+    "app": {
+      "process": "powershell",
+      "framework": "WinForm",
+      "pid": 34840,
+      "rootHwnd": "37817876",
+      "elementAccess": true
+    },
+    "element": {
+      "controlType": "Pane",
+      "className": "WindowsForms10.Window.8.app.0.3b1aea_r13_ad1",
+      "nativeWindowHandle": "46074186",
+      "clickable": true,
+      "siblingIndex": 0,
+      "siblingCount": 2,
+      "rect": {
+        "x": 372,
+        "y": 262,
+        "w": 120,
+        "h": 80
+      },
+      "ancestors": [
+        {
+          "controlType": "Window",
+          "name": "DeskMark sandbox",
+          "className": "WindowsForms10.Window.8.app.0.3b1aea_r13_ad1",
+          "siblingIndex": 0
+        },
+        {
+          "controlType": "Pane",
+          "className": "#32769",
+          "siblingIndex": 0
+        }
+      ]
+    },
+    "region": {
+      "rect": {
+        "x": 372,
+        "y": 262,
+        "w": 120,
+        "h": 80
+      },
+      "scale": 1.25,
+      "monitor": "\\\\.\\DISPLAY1"
+    }
+  },
+  "anchors": {
+    "fingerprint": "sha1:c52a36649185aaa786456c825d8fc047e6b0f9d2",
+    "fingerprintVersion": 2,
+    "strength": "strong",
+    "reason": "靠结构位置+同级序号，布局大改会失效",
+    "parts": {
+      "framework": "WinForm",
+      "controlType": "Pane",
+      "ancestorPath": "Window/?#0>Pane/?#0",
+      "siblingIndex": 0,
+      "structurePath": "Window/?#0>Pane/?#0>Pane#0"
+    }
+  },
+  "capture": {
+    "at": "2026-12-27T12:49:21.181Z",
+    "degraded": [
+      {
+        "item": "provenance.url",
+        "reason": "no http(s) URL found in the window title, command line or element text"
+      }
+    ],
+    "tookMs": 2491,
+    "complete": false
+  },
+  "provenance": {
+    "exe": "<windir>\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+    "cmdline": "<windir>\\System32\\WindowsPowerShell\\v1.0\\powershell.exe -NoProfile -ExecutionPolicy Bypass -File <repo>\\tests\\fixtures\\sandbox-form.ps1 -DoneFile <repo>\\var\\out\\e2e\\done.flag -TimeoutMs 90000 -Left 312 -Top 222",
+    "windowClass": "WindowsForms10.Window.8.app.0.3b1aea_r13_ad1",
+    "docs": [
+      {
+        "path": "<repo>\\tests\\fixtures\\sandbox-form.ps1",
+        "via": "cmdline",
+        "exists": true
+      }
+    ],
+    "note": "父进程 node"
+  },
+  "evidence": {
+    "images": [
+      {
+        "file": "target.png",
+        "kind": "target",
+        "w": 120,
+        "h": 80,
+        "bytes": 316,
+        "scale": 1.25,
+        "monitor": "\\\\.\\DISPLAY1",
+        "sha1": "sha1:743778bca6405798f8a560cf1d4baa408fda216e",
+        "marked": false,
+        "allBlack": false,
+        "failed": false
+      },
+      {
+        "file": "context.png",
+        "kind": "context",
+        "w": 560,
+        "h": 520,
+        "bytes": 27358,
+        "scale": 1.25,
+        "monitor": "\\\\.\\DISPLAY1",
+        "sha1": "sha1:bc8738abe6ac3b2c7cb58944c6d65442270c166a",
+        "marked": true,
+        "allBlack": false,
+        "failed": false
+      },
+      {
+        "file": "window.png",
+        "kind": "window",
+        "w": 640,
+        "h": 420,
+        "bytes": 3930,
+        "scale": 1.25,
+        "monitor": "\\\\.\\DISPLAY1",
+        "sha1": "sha1:b7a5a83a38ecd1b5d60659312144c7e1ee1faf26",
+        "marked": true,
+        "allBlack": false,
+        "failed": false
+      }
+    ]
+  },
+  "updatedAt": "2026-12-27T12:49:21.931Z",
+  "assets": {
+    "readme": "annotation.md",
+    "probe": "source.json"
+  },
+  "delivery": {
+    "last": {
+      "at": "2026-12-27T12:49:21.929Z",
+      "channel": "file",
+      "result": "rendered",
+      "target": "local-cli",
+      "note": "已出正文与包（dm-20261227-b75ddb.zip），等人或 Agent 取用（未确认对方收到）",
+      "elapsedMs": 13,
+      "files": [
+        "annotation.md",
+        "annotation.json",
+        "dm-20261227-b75ddb.zip"
+      ]
+    },
+    "history": [
+      {
+        "at": "2026-12-27T12:49:21.929Z",
+        "channel": "file",
+        "result": "rendered",
+        "target": "local-cli",
+        "note": "已出正文与包（dm-20261227-b75ddb.zip），等人或 Agent 取用（未确认对方收到）",
+        "elapsedMs": 13,
+        "files": [
+          "annotation.md",
+          "annotation.json",
+          "dm-20261227-b75ddb.zip"
+        ],
+        "dir": "<repo>\\var\\out\\e2e\\box\\dm-20261227-b75ddb"
+      }
+    ]
+  }
+}

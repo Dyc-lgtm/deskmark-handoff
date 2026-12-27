@@ -1,0 +1,325 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "deskmark.annotation/2",
+  "title": "圈选匣子标注对象 v2（自包含卷宗）",
+  "description": "一条批注的唯一真源，落盘为 <ann-id>/annotation.json。v2 的立场（ADR-0004）：批注是按下那一刻封存的档案袋，窗口关了、界面变了都不影响它能被 Agent 读懂——所以取证（evidence/provenance/code/capture）进契约，现场状态（livecheck）只在人显式调用时才写。字段口径见 docs/contract/标注数据格式-v1.md 与 ADR-0004；本文件必须被 core/annotation.cjs 实际消费（DM-004）。",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "id", "createdAt", "note", "intent", "source", "status", "target", "anchors", "capture"],
+  "properties": {
+    "schema": { "const": "deskmark.annotation/2" },
+    "id": { "type": "string", "pattern": "^dm-[0-9]{8}-[0-9a-f]{6}$" },
+    "createdAt": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(\\.[0-9]{1,3})?Z$" },
+    "updatedAt": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(\\.[0-9]{1,3})?Z$" },
+    "note": { "type": "string", "minLength": 1, "maxLength": 4000 },
+    "intent": { "enum": ["fix", "explain", "repro", "reference", "request"] },
+    "source": { "enum": ["text", "voice", "picker", "drag", "import"] },
+    "status": {
+      "enum": ["draft", "sent", "archived"],
+      "description": "v2 删除 dead：桌面怎么变都不许把抽屉里的档案标死（ADR-0004 结论 4）"
+    },
+    "target": { "$ref": "#/$defs/target" },
+    "anchors": { "$ref": "#/$defs/anchors" },
+    "capture": { "$ref": "#/$defs/capture" },
+    "evidence": { "$ref": "#/$defs/evidence" },
+    "provenance": { "$ref": "#/$defs/provenance" },
+    "code": { "$ref": "#/$defs/code" },
+    "livecheck": { "$ref": "#/$defs/livecheck" },
+    "assets": {
+      "type": "object",
+      "additionalProperties": { "type": "string", "pattern": "^[A-Za-z0-9._-]{1,120}$" },
+      "description": "包内文件名映射（只允许同目录裸文件名，杜绝路径穿越写到匣子外面）"
+    },
+    "delivery": { "$ref": "#/$defs/delivery" },
+    "caps": {
+      "type": "object",
+      "additionalProperties": { "type": "boolean" },
+      "description": "采集时这台机器/这个应用能给到什么，出口渲染据此降级"
+    }
+  },
+  "$defs": {
+    "rect": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["x", "y", "w", "h"],
+      "properties": {
+        "x": { "type": "integer" },
+        "y": { "type": "integer" },
+        "w": { "type": "integer", "minimum": 0 },
+        "h": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "target": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind"],
+      "properties": {
+        "kind": { "enum": ["uia", "region", "window", "page", "file"] },
+        "app": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "process": { "type": "string", "maxLength": 120 },
+            "pid": { "type": "integer", "minimum": 0 },
+            "windowTitle": { "type": "string", "maxLength": 300 },
+            "framework": { "type": "string", "maxLength": 40 },
+            "elevated": { "type": "boolean" },
+            "rootHwnd": {
+              "type": "string",
+              "maxLength": 40,
+              "description": "元素所属顶层窗口句柄（十进制串）。现场核对靠它分清「被压着」还是「窗口关了」（F-003）：进程号会复用、标题会被改，唯有它在窗口活着期间稳定。"
+            },
+            "elementAccess": { "type": "boolean", "description": "false＝这个应用拿不到元素身份，只剩像素" }
+          }
+        },
+        "element": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "controlType": { "type": "string", "maxLength": 40 },
+            "automationId": { "type": "string", "maxLength": 200 },
+            "name": { "type": "string", "maxLength": 300 },
+            "className": { "type": "string", "maxLength": 120 },
+            "value": { "type": "string", "maxLength": 2000 },
+            "runtimeId": { "type": "string", "maxLength": 120 },
+            "nativeWindowHandle": { "type": "string", "maxLength": 40 },
+            "clickable": { "type": "boolean" },
+            "siblingIndex": { "type": "integer", "minimum": 0, "description": "同级同类型的第几个：一排长得一样的按钮靠它区分（ADR-0004 代价 2）" },
+            "siblingCount": { "type": "integer", "minimum": 0 },
+            "rect": { "$ref": "#/$defs/rect" },
+            "ancestors": {
+              "type": "array",
+              "maxItems": 6,
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "controlType": { "type": "string", "maxLength": 40 },
+                  "automationId": { "type": "string", "maxLength": 200 },
+                  "name": { "type": "string", "maxLength": 300 },
+                  "className": { "type": "string", "maxLength": 120 },
+                  "siblingIndex": { "type": "integer", "minimum": 0 }
+                }
+              }
+            }
+          }
+        },
+        "region": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "rect": { "$ref": "#/$defs/rect" },
+            "scale": { "type": "number", "minimum": 0.25, "maximum": 8 },
+            "monitor": { "type": "string", "maxLength": 60 },
+            "hitElements": { "type": "integer", "minimum": 0 }
+          }
+        },
+        "text": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "value": { "type": "string", "maxLength": 4000 },
+            "inner": { "type": "string", "maxLength": 4000 }
+          }
+        },
+        "page": {
+          "type": "object",
+          "additionalProperties": false,
+          "description": "页面内标注（浏览器/工作台），与 1042 标注箱 route+region 一一对应",
+          "properties": {
+            "route": { "type": "string", "maxLength": 300 },
+            "label": { "type": "string", "maxLength": 120 },
+            "selector": { "type": "string", "maxLength": 300 },
+            "tag": { "type": "string", "maxLength": 40 }
+          }
+        },
+        "file": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "path": { "type": "string", "maxLength": 500 },
+            "kind": { "enum": ["file", "dir", "unknown"] },
+            "line": { "type": "integer", "minimum": 0 }
+          }
+        }
+      }
+    },
+    "anchors": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["fingerprint", "strength", "fingerprintVersion"],
+      "properties": {
+        "fingerprint": { "type": "string", "pattern": "^sha1:[0-9a-f]{40}$" },
+        "fingerprintVersion": {
+          "enum": [1, 2],
+          "description": "2＝可见文字已移出指纹；1＝v1 遗留（含 name，会随文案漂移），只做参考不再单独判命中"
+        },
+        "strength": { "enum": ["exact", "strong", "weak", "pixel-only"] },
+        "reason": { "type": "string", "maxLength": 200, "description": "为什么只有这个强度，出口要写进人话回执" },
+        "parts": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "framework": { "type": "string", "maxLength": 40 },
+            "controlType": { "type": "string", "maxLength": 40 },
+            "automationId": { "type": "string", "maxLength": 200 },
+            "className": { "type": "string", "maxLength": 120, "description": "只在「像人写的短类名」时进；构建期生成的长串（Tailwind/emotion）留空" },
+            "ancestorPath": { "type": "string", "maxLength": 400 },
+            "structurePath": { "type": "string", "maxLength": 400, "description": "带同级序号的结构路径，比纯祖先链更能区分一排一样的按钮" },
+            "siblingIndex": { "type": "integer", "minimum": 0 },
+            "textHint": { "type": "string", "maxLength": 120, "description": "当时看到的文字：给人和 Agent 认脸用，不参与指纹（易变项）" }
+          }
+        }
+      }
+    },
+    "capture": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["at", "degraded"],
+      "description": "装袋过程的台账：抓到什么、没抓到什么、各花多久。出口渲染必须把它写进人话，不许用「已发送」盖住缺失。",
+      "properties": {
+        "at": { "type": "string", "maxLength": 40 },
+        "tookMs": { "type": "integer", "minimum": 0 },
+        "complete": { "type": "boolean", "description": "true＝degraded 为空，该拿的都拿到了" },
+        "degraded": {
+          "type": "array",
+          "maxItems": 24,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["item", "reason"],
+            "properties": {
+              "item": { "type": "string", "maxLength": 60 },
+              "reason": { "type": "string", "maxLength": 200 }
+            }
+          }
+        }
+      }
+    },
+    "evidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "images": {
+          "type": "array",
+          "maxItems": 8,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["file", "kind"],
+            "properties": {
+              "file": { "type": "string", "pattern": "^[A-Za-z0-9._-]{1,120}$" },
+              "kind": { "enum": ["target", "context", "window", "screen"] },
+              "w": { "type": "integer", "minimum": 0 },
+              "h": { "type": "integer", "minimum": 0 },
+              "bytes": { "type": "integer", "minimum": 0 },
+              "sha1": { "type": "string", "pattern": "^(sha1:)?[0-9a-f]{40}$" },
+              "scale": { "type": "number", "minimum": 0.25, "maximum": 8 },
+              "monitor": { "type": "string", "maxLength": 60 },
+              "marked": { "type": "boolean", "description": "图上是否已画红框/箭头" },
+              "allBlack": { "type": "boolean", "description": "true＝抓回来全黑，通常是 DRM/受保护窗口，等于没抓到" },
+              "failed": { "type": "boolean" },
+              "reason": { "type": "string", "maxLength": 200 }
+            }
+          }
+        },
+        "text": { "type": "string", "maxLength": 4000, "description": "屏幕/控件上读到的原文，渲染时必须包成引用资料（防注入）" }
+      }
+    },
+    "provenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "门牌：窗口一关就再也问不出来的那些来路",
+      "properties": {
+        "exe": { "type": "string", "maxLength": 500 },
+        "cmdline": { "type": "string", "maxLength": 2000 },
+        "url": { "type": "string", "maxLength": 600 },
+        "pageTitle": { "type": "string", "maxLength": 300 },
+        "menuPath": { "type": "string", "maxLength": 300 },
+        "accelerator": { "type": "string", "maxLength": 60 },
+        "windowClass": { "type": "string", "maxLength": 120 },
+        "docs": {
+          "type": "array",
+          "maxItems": 12,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["path", "via"],
+            "properties": {
+              "path": { "type": "string", "maxLength": 500 },
+              "via": { "enum": ["cmdline", "title", "uia-value", "cdp", "file-target", "manual"] },
+              "exists": { "type": "boolean" },
+              "line": { "type": "integer", "minimum": 0 }
+            }
+          }
+        },
+        "note": { "type": "string", "maxLength": 200 }
+      }
+    },
+    "code": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "趁窗口还活着解析出来的源码线索；抓不到就整块留空并在 capture.degraded 里写明是哪一层没到",
+      "properties": {
+        "selector": { "type": "string", "maxLength": 300 },
+        "selectorConfidence": { "enum": ["exact", "likely", "guess"] },
+        "xpath": { "type": "string", "maxLength": 500 },
+        "component": { "type": "string", "maxLength": 120 },
+        "componentChain": { "type": "array", "maxItems": 12, "items": { "type": "string", "maxLength": 120 } },
+        "file": { "type": "string", "maxLength": 500 },
+        "line": { "type": "integer", "minimum": 0 },
+        "column": { "type": "integer", "minimum": 0 },
+        "via": { "enum": ["debug-source", "source-map", "cdp", "manual", "none"] },
+        "html": { "type": "string", "maxLength": 6000, "description": "清洗过的片段：剥掉 style/href/src/密钥状取值" },
+        "htmlTruncated": { "type": "boolean" },
+        "styles": {
+          "type": "object",
+          "additionalProperties": { "type": "string", "maxLength": 120 },
+          "description": "只在 intent=fix 且目标是样式时填，最多 24 项"
+        },
+        "note": { "type": "string", "maxLength": 200 }
+      }
+    },
+    "livecheck": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["at", "state"],
+      "description": "现场状态是显式调用（node cli/locate.cjs）才写的加餐，绝不参与发送链路",
+      "properties": {
+        "at": { "type": "string", "maxLength": 40 },
+        "state": { "enum": ["present", "moved", "occluded", "gone", "unknown"] },
+        "basis": { "enum": ["fingerprint", "identity", "pixel-hint", "window", "none"], "description": "凭什么这么说；pixel-hint 不许当成命中；window＝依据是那个顶层窗口句柄还在不在" },
+        "rect": { "$ref": "#/$defs/rect" },
+        "occludedBy": { "type": "string", "maxLength": 200 },
+        "detail": { "type": "string", "maxLength": 300 },
+        "tookMs": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "delivery": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "回执记「投递给谁、成没成功」，不记「元素活没活」（ADR-0004 结论 4）",
+      "properties": {
+        "last": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["at", "channel", "result"],
+          "properties": {
+            "at": { "type": "string", "maxLength": 40 },
+            "channel": { "enum": ["clipboard", "file", "drag", "mcp", "harness", "http"] },
+            "result": { "enum": ["delivered", "rendered", "failed"] },
+            "target": { "type": "string", "maxLength": 200 },
+            "note": { "type": "string", "maxLength": 300 },
+            "elapsedMs": { "type": "integer", "minimum": 0 },
+            "files": { "type": "array", "maxItems": 12, "items": { "type": "string", "maxLength": 120 } }
+          }
+        },
+        "history": {
+          "type": "array",
+          "maxItems": 50,
+          "items": { "type": "object" }
+        }
+      }
+    }
+  }
+}

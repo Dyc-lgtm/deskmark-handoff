@@ -1,0 +1,92 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "deskmark.freeze/1",
+  "title": "定格标注窗的一次读数（取证用，不是对外契约）",
+  "description": "picker/freeze.ps1 走完 FROZEN 阶段后回吐的一条结果。必须被 picker/freeze.cjs 实际校验（DM-004）。坐标一律是物理像素（脚本启动即 SetProcessDPIAware）。action 说清这一次是怎么结束的：save＝按了收进匣子且框够大；cancel＝Esc 或取消；resel＝按了重选，要退回圈选层；small＝框小于 MinSize，窗还开着等人来改（这条只在超时或转成别的动作时才会被吐出来）；timeout＝到 -MaxMs 自己退。不管走哪条，note 都按当时文本框里的字原样带回，取消或超时都不许吃掉人打过的句子。rect 是最终框，startRect 是刚进这一阶段时 overlay 交来的框，adjusted 说这轮动过没有。card 是标注卡在屏幕坐标下的位置，cardClient 是同一块在窗口客户区里的位置，overlapPx 是 card 和 rect 的相交像素数——『标注卡绝不压住框』这条验收就看它，为 0 才算成立；card.forced=true 表示五个候选位都放不下、这块是被迫盖上去的，此时 overlapPx 不为 0 是如实记录不是造假。work 是这块屏去掉任务栏的工作区，避让就是照它算的。pngOk 说明定格图真读到并画上去了（false＝这张窗只有暗屏，得让上游知道证据缺了）。focused 是在 Shown 里读回来的：文本框有没有真拿到焦点，没拿到就等于中文输入法候选窗会飘。hwnd/screen/scale 是同族窗自证用的：报的是窗口实际边界，不是想要的那块。",
+  "type": "object",
+  "required": ["freeze", "ok", "action", "note", "rect", "startRect", "adjusted", "card", "overlapPx", "pngOk", "tookMs", "screen", "scale"],
+  "additionalProperties": false,
+  "properties": {
+    "freeze": { "const": "deskmark.freeze/1" },
+    "ok": { "type": "boolean" },
+    "action": { "enum": ["save", "cancel", "resel", "small", "timeout"] },
+    "note": { "type": "string", "maxLength": 4000 },
+    "reason": { "type": "string", "maxLength": 200 },
+    "warn": { "type": "string", "maxLength": 200 },
+    "adjusted": { "type": "boolean" },
+    "overlapPx": { "type": "integer", "minimum": 0, "maximum": 100000000 },
+    "pngOk": { "type": "boolean" },
+    "focused": { "type": "boolean" },
+    "tookMs": { "type": "integer", "minimum": 0, "maximum": 1800000 },
+    "hwnd": { "type": "string", "pattern": "^[0-9]{0,20}$" },
+    "scale": { "type": "number", "minimum": 0.25, "maximum": 8 },
+    "scaleVia": { "enum": ["shcore", "monitor-not-found", "dpi-call-failed", "default-1.0", ""] },
+    "summary": { "type": "string", "maxLength": 300 },
+    "rect": {
+      "type": "object",
+      "required": ["x", "y", "w", "h"],
+      "additionalProperties": false,
+      "properties": {
+        "x": { "type": "integer" },
+        "y": { "type": "integer" },
+        "w": { "type": "integer", "minimum": 1 },
+        "h": { "type": "integer", "minimum": 1 }
+      }
+    },
+    "startRect": {
+      "type": "object",
+      "required": ["x", "y", "w", "h"],
+      "additionalProperties": false,
+      "properties": {
+        "x": { "type": "integer" },
+        "y": { "type": "integer" },
+        "w": { "type": "integer", "minimum": 1 },
+        "h": { "type": "integer", "minimum": 1 }
+      }
+    },
+    "card": {
+      "type": "object",
+      "required": ["x", "y", "w", "h", "forced"],
+      "additionalProperties": false,
+      "properties": {
+        "x": { "type": "integer" },
+        "y": { "type": "integer" },
+        "w": { "type": "integer", "minimum": 1 },
+        "h": { "type": "integer", "minimum": 1 },
+        "forced": { "type": "boolean" }
+      }
+    },
+    "cardClient": {
+      "type": "object",
+      "required": ["x", "y"],
+      "additionalProperties": false,
+      "properties": {
+        "x": { "type": "integer" },
+        "y": { "type": "integer" }
+      }
+    },
+    "screen": {
+      "type": "object",
+      "required": ["x", "y", "w", "h"],
+      "additionalProperties": false,
+      "properties": {
+        "x": { "type": "integer" },
+        "y": { "type": "integer" },
+        "w": { "type": "integer", "minimum": 1 },
+        "h": { "type": "integer", "minimum": 1 }
+      }
+    },
+    "work": {
+      "type": "object",
+      "required": ["x", "y", "w", "h"],
+      "additionalProperties": false,
+      "properties": {
+        "x": { "type": "integer" },
+        "y": { "type": "integer" },
+        "w": { "type": "integer", "minimum": 1 },
+        "h": { "type": "integer", "minimum": 1 },
+        "full": { "type": "boolean" }
+      }
+    }
+  }
+}

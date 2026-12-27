@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "deskmark.toast/1",
+  "title": "回执气泡的一次读数（取证用，不是对外契约）",
+  "description": "picker/toast.ps1 弹完那条收匣回执之后回吐的一条结果。必须被 picker/toast.cjs 实际校验（DM-004）。这条窗只做一件事：让人在屏幕上看见结果，所以它不许抢焦点——quiet 是把窗口真实 ex-style 读回来判的（WS_EX_NOACTIVATE 0x08000000 与 WS_EX_TOOLWINDOW 0x80 两位都在才算数），不是脚本自己说「我设过了」。shown 是在 Shown 里读回来的可见性，false 就等于这一轮人根本没看到，回执不能算送到。rect 是气泡在屏幕坐标下的实际位置（贴工作区右下角，避开任务栏），ms 是它自杀的时限，tookMs 是人话意义上的「停了多久」。坐标一律物理像素。",
+  "type": "object",
+  "required": ["toast", "ok", "shown", "quiet", "ms", "tookMs", "rect"],
+  "additionalProperties": false,
+  "properties": {
+    "toast": { "const": "deskmark.toast/1" },
+    "ok": { "type": "boolean" },
+    "shown": { "type": "boolean" },
+    "quiet": { "type": "boolean" },
+    "text": { "type": "string", "maxLength": 200 },
+    "ms": { "type": "integer", "minimum": 300, "maximum": 15000 },
+    "tookMs": { "type": "integer", "minimum": 0, "maximum": 30000 },
+    "hwnd": { "type": "string", "pattern": "^[0-9]{0,20}$" },
+    "scale": { "type": "number", "minimum": 0.25, "maximum": 8 },
+    "scaleVia": { "enum": ["shcore", "monitor-not-found", "dpi-call-failed", "default-1.0", ""] },
+    "rect": {
+      "type": "object",
+      "required": ["x", "y", "w", "h"],
+      "additionalProperties": false,
+      "properties": {
+        "x": { "type": "integer" },
+        "y": { "type": "integer" },
+        "w": { "type": "integer", "minimum": 1 },
+        "h": { "type": "integer", "minimum": 1 }
+      }
+    }
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "deskmark.overlay/1",
+  "title": "圈选悬浮层的一次读数（取证用，不是对外契约）",
+  "description": "picker/overlay.ps1 的一次圈选结果。必须被 picker/overlay.cjs 实际校验（DM-004）。坐标一律是物理像素（脚本启动即 SetProcessDPIAware）。screen 是层在 Shown 之后从自己窗口读回来的真实覆盖矩形（不是想要的那块），用来判断这次盖住没有、落在哪块屏；hint 是原样回吐的提示语，用来自证那一轮真把字画上了屏幕。提示语画在 32% 不透明度的层上会被一起压淡到读不出（12-27 实测），所以它另起一条不透明窗口：hintHwnd 是那条窗口的句柄（0＝这一轮没提示语），hintShown 是在 Shown 里读回来的可见性。phase 只说这一层走到哪一步（selected＝收到框，cancelled＝按 Esc 或到点自己退），FROZEN 是 annotate 那条窗的事，别混进这里。frozen* 四条描述那张定格图：frozenPng 是它的路径（空串＝这一轮没要求抓图），frozenOk 是抓成没有，frozenVia 说抓的时候层有没有藏起来（藏着抓才是真实画面，压着抓抓到的是我们自己的 0.32 黑），frozenReason 是失败原因。ok=false 时 mode/rect/point 一律缺席——『没圈』不许被写成『圈了个空区域』。cancelled=true 只代表用户按了 Esc 或到了 -MaxMs 自己退，不是错误。",
+  "type": "object",
+  "required": ["overlay", "ok", "phase", "tookMs", "screen", "scale", "frozenOk", "frozenVia"],
+  "additionalProperties": false,
+  "properties": {
+    "overlay": { "const": "deskmark.overlay/1" },
+    "ok": { "type": "boolean" },
+    "phase": { "enum": ["selected", "cancelled"] },
+    "mode": { "enum": ["point", "region"] },
+    "cancelled": { "type": "boolean" },
+    "reason": { "type": "string", "maxLength": 200 },
+    "tookMs": { "type": "integer", "minimum": 0, "maximum": 600000 },
+    "hwnd": { "type": "string", "pattern": "^[0-9]{0,20}$" },
+    "scale": { "type": "number", "minimum": 0.25, "maximum": 8 },
+    "scaleVia": { "enum": ["shcore", "monitor-not-found", "dpi-call-failed", "default-1.0"] },
+    "hint": { "type": "string", "maxLength": 200 },
+    "hintHwnd": { "type": "string", "pattern": "^[0-9]{0,20}$" },
+    "hintShown": { "type": "boolean" },
+    "frozenPng": { "type": "string", "maxLength": 260 },
+    "frozenOk": { "type": "boolean" },
+    "frozenW": { "type": "integer", "minimum": 0, "maximum": 20000 },
+    "frozenH": { "type": "integer", "minimum": 0, "maximum": 20000 },
+    "frozenVia": { "enum": ["not-requested", "layer-hidden", "no-layer"] },
+    "frozenReason": { "type": "string", "maxLength": 200 },
+    "screen": {
+      "type": "object",
+      "required": ["x", "y", "w", "h"],
+      "additionalProperties": false,
+      "properties": {
+        "x": { "type": "integer" },
+        "y": { "type": "integer" },
+        "w": { "type": "integer", "minimum": 1 },
+        "h": { "type": "integer", "minimum": 1 }
+      }
+    },
+    "point": {
+      "type": "object",
+      "required": ["x", "y"],
+      "additionalProperties": false,
+      "properties": {
+        "x": { "type": "integer" },
+        "y": { "type": "integer" }
+      }
+    },
+    "rect": {
+      "type": "object",
+      "required": ["x", "y", "w", "h"],
+      "additionalProperties": false,
+      "properties": {
+        "x": { "type": "integer" },
+        "y": { "type": "integer" },
+        "w": { "type": "integer", "minimum": 1 },
+        "h": { "type": "integer", "minimum": 1 }
+      }
+    }
+  }
+}

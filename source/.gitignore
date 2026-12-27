@@ -1,0 +1,27 @@
+# 运行数据与产物一律不进库（DM-006：源码与数据分离）
+# 目录由代码自建，不放 .gitkeep 占位（paths 判据会把 var/ 下的跟踪文件判红）
+var/
+
+# 闸门反演夹具（tests/gate-selftest.cjs 用完即删；残留会让下一次 check 当场红）
+.gate-selftest/
+
+# 匣子落盘可能在仓库外，兜住误落点
+匣子/
+annotations/
+
+node_modules/
+*.log
+*.tmp
+.*.swp
+
+# 签名/凭据永远不进库（DM-001）
+*.pfx
+*.pvk
+*.key
+*.pem
+.env
+.env.*
+
+# Windows
+Thumbs.db
+Desktop.ini

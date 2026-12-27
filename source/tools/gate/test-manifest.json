@@ -1,0 +1,26 @@
+{
+  "note": [
+    "测试清单唯一真源（DM-005）。只允许 node + 仓库内相对脚本；空清单不得 PASS；契约测试与被测代码同目录。",
+    "退役的测试直接删，不留「暂时跳过」——1042 的经验是：跳过标记会变成永久债。"
+  ],
+  "maxTests": 40,
+  "maxTimeoutMs": 120000,
+  "tests": [
+    { "file": "core/validate.contract.test.cjs", "chain": "契约校验器", "timeoutMs": 30000 },
+    { "file": "core/annotation.contract.test.cjs", "chain": "标注对象构造与指纹", "timeoutMs": 30000 },
+    { "file": "core/packet.contract.test.cjs", "chain": "卷宗取证归一化与缺失推导", "timeoutMs": 30000 },
+    { "file": "core/migrate.contract.test.cjs", "chain": "v1→v2 读迁移", "timeoutMs": 30000 },
+    { "file": "core/store.contract.test.cjs", "chain": "匣子落盘", "timeoutMs": 60000 },
+    { "file": "core/render.contract.test.cjs", "chain": "出口渲染", "timeoutMs": 30000 },
+    { "file": "core/relocate.contract.test.cjs", "chain": "五态现场核对", "timeoutMs": 30000 },
+    { "file": "core/zip.contract.test.cjs", "chain": "零依赖打包与读回对拍", "timeoutMs": 60000 },
+    { "file": "picker/probe-normalize.contract.test.cjs", "chain": "UIA 探针归一化", "timeoutMs": 30000 },
+    { "file": "picker/capture.contract.test.cjs", "chain": "截图装袋与缺失留痕", "timeoutMs": 60000 },
+    { "file": "picker/overlay.contract.test.cjs", "chain": "圈选层读数与区域装袋", "timeoutMs": 60000 },
+    { "file": "picker/flow.contract.test.cjs", "chain": "圈选主循环（拖框→定格→标注→装袋）", "timeoutMs": 60000 },
+    { "file": "picker/provenance.contract.test.cjs", "chain": "门牌取证与路径挖掘", "timeoutMs": 30000 },
+    { "file": "cli/send.contract.test.cjs", "chain": "投递自包含（禁扫桌面）", "timeoutMs": 60000 },
+    { "file": "cli/locate.contract.test.cjs", "chain": "显式现场核对入口", "timeoutMs": 60000 },
+    { "file": "tests/gate-selftest.cjs", "chain": "闸门反演", "timeoutMs": 90000 }
+  ]
+}

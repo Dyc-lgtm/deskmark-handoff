@@ -1,0 +1,618 @@
+{
+  "generated_at": "2026-12-28",
+  "note": "本清单由出包脚本从 schema/*.json 现生成，不是手写表",
+  "files": {
+    "annotation.schema.json": {
+      "id": "deskmark.annotation/2",
+      "required": [
+        "schema",
+        "id",
+        "createdAt",
+        "note",
+        "intent",
+        "source",
+        "status",
+        "target",
+        "anchors",
+        "capture"
+      ],
+      "properties": [
+        {
+          "name": "schema",
+          "type": "ref"
+        },
+        {
+          "name": "id",
+          "type": "string"
+        },
+        {
+          "name": "createdAt",
+          "type": "string"
+        },
+        {
+          "name": "updatedAt",
+          "type": "string"
+        },
+        {
+          "name": "note",
+          "type": "string"
+        },
+        {
+          "name": "intent",
+          "type": "enum:fix|explain|repro|reference|request"
+        },
+        {
+          "name": "source",
+          "type": "enum:text|voice|picker|drag|import"
+        },
+        {
+          "name": "status",
+          "type": "enum:draft|sent|archived"
+        },
+        {
+          "name": "target",
+          "type": "ref"
+        },
+        {
+          "name": "anchors",
+          "type": "ref"
+        },
+        {
+          "name": "capture",
+          "type": "ref"
+        },
+        {
+          "name": "evidence",
+          "type": "ref"
+        },
+        {
+          "name": "provenance",
+          "type": "ref"
+        },
+        {
+          "name": "code",
+          "type": "ref"
+        },
+        {
+          "name": "livecheck",
+          "type": "ref"
+        },
+        {
+          "name": "assets",
+          "type": "object"
+        },
+        {
+          "name": "delivery",
+          "type": "ref"
+        },
+        {
+          "name": "caps",
+          "type": "object"
+        }
+      ]
+    },
+    "capture.schema.json": {
+      "id": "deskmark.capture/1",
+      "required": [
+        "capture",
+        "images"
+      ],
+      "properties": [
+        {
+          "name": "capture",
+          "type": "ref"
+        },
+        {
+          "name": "tookMs",
+          "type": "integer"
+        },
+        {
+          "name": "scale",
+          "type": "number"
+        },
+        {
+          "name": "monitor",
+          "type": "string"
+        },
+        {
+          "name": "virtual",
+          "type": "object"
+        },
+        {
+          "name": "images",
+          "type": "array"
+        }
+      ]
+    },
+    "freeze.schema.json": {
+      "id": "deskmark.freeze/1",
+      "required": [
+        "freeze",
+        "ok",
+        "action",
+        "note",
+        "rect",
+        "startRect",
+        "adjusted",
+        "card",
+        "overlapPx",
+        "pngOk",
+        "tookMs",
+        "screen",
+        "scale"
+      ],
+      "properties": [
+        {
+          "name": "freeze",
+          "type": "ref"
+        },
+        {
+          "name": "ok",
+          "type": "boolean"
+        },
+        {
+          "name": "action",
+          "type": "enum:save|cancel|resel|small|timeout"
+        },
+        {
+          "name": "note",
+          "type": "string"
+        },
+        {
+          "name": "reason",
+          "type": "string"
+        },
+        {
+          "name": "warn",
+          "type": "string"
+        },
+        {
+          "name": "adjusted",
+          "type": "boolean"
+        },
+        {
+          "name": "overlapPx",
+          "type": "integer"
+        },
+        {
+          "name": "pngOk",
+          "type": "boolean"
+        },
+        {
+          "name": "focused",
+          "type": "boolean"
+        },
+        {
+          "name": "tookMs",
+          "type": "integer"
+        },
+        {
+          "name": "hwnd",
+          "type": "string"
+        },
+        {
+          "name": "scale",
+          "type": "number"
+        },
+        {
+          "name": "scaleVia",
+          "type": "enum:shcore|monitor-not-found|dpi-call-failed|default-1.0|"
+        },
+        {
+          "name": "summary",
+          "type": "string"
+        },
+        {
+          "name": "rect",
+          "type": "object"
+        },
+        {
+          "name": "startRect",
+          "type": "object"
+        },
+        {
+          "name": "card",
+          "type": "object"
+        },
+        {
+          "name": "cardClient",
+          "type": "object"
+        },
+        {
+          "name": "screen",
+          "type": "object"
+        },
+        {
+          "name": "work",
+          "type": "object"
+        }
+      ]
+    },
+    "overlay.schema.json": {
+      "id": "deskmark.overlay/1",
+      "required": [
+        "overlay",
+        "ok",
+        "phase",
+        "tookMs",
+        "screen",
+        "scale",
+        "frozenOk",
+        "frozenVia"
+      ],
+      "properties": [
+        {
+          "name": "overlay",
+          "type": "ref"
+        },
+        {
+          "name": "ok",
+          "type": "boolean"
+        },
+        {
+          "name": "phase",
+          "type": "enum:selected|cancelled"
+        },
+        {
+          "name": "mode",
+          "type": "enum:point|region"
+        },
+        {
+          "name": "cancelled",
+          "type": "boolean"
+        },
+        {
+          "name": "reason",
+          "type": "string"
+        },
+        {
+          "name": "tookMs",
+          "type": "integer"
+        },
+        {
+          "name": "hwnd",
+          "type": "string"
+        },
+        {
+          "name": "scale",
+          "type": "number"
+        },
+        {
+          "name": "scaleVia",
+          "type": "enum:shcore|monitor-not-found|dpi-call-failed|default-1.0"
+        },
+        {
+          "name": "hint",
+          "type": "string"
+        },
+        {
+          "name": "hintHwnd",
+          "type": "string"
+        },
+        {
+          "name": "hintShown",
+          "type": "boolean"
+        },
+        {
+          "name": "frozenPng",
+          "type": "string"
+        },
+        {
+          "name": "frozenOk",
+          "type": "boolean"
+        },
+        {
+          "name": "frozenW",
+          "type": "integer"
+        },
+        {
+          "name": "frozenH",
+          "type": "integer"
+        },
+        {
+          "name": "frozenVia",
+          "type": "enum:not-requested|layer-hidden|no-layer"
+        },
+        {
+          "name": "frozenReason",
+          "type": "string"
+        },
+        {
+          "name": "screen",
+          "type": "object"
+        },
+        {
+          "name": "point",
+          "type": "object"
+        },
+        {
+          "name": "rect",
+          "type": "object"
+        }
+      ]
+    },
+    "probe.schema.json": {
+      "id": "deskmark.probe/2",
+      "required": [
+        "probe",
+        "point",
+        "processId",
+        "controlType"
+      ],
+      "properties": [
+        {
+          "name": "probe",
+          "type": "ref"
+        },
+        {
+          "name": "point",
+          "type": "object"
+        },
+        {
+          "name": "monitor",
+          "type": "string"
+        },
+        {
+          "name": "scale",
+          "type": "number"
+        },
+        {
+          "name": "controlType",
+          "type": "string"
+        },
+        {
+          "name": "localizedControlType",
+          "type": "string"
+        },
+        {
+          "name": "automationId",
+          "type": "string"
+        },
+        {
+          "name": "name",
+          "type": "string"
+        },
+        {
+          "name": "className",
+          "type": "string"
+        },
+        {
+          "name": "framework",
+          "type": "string"
+        },
+        {
+          "name": "value",
+          "type": "string"
+        },
+        {
+          "name": "clickable",
+          "type": "boolean"
+        },
+        {
+          "name": "rect",
+          "type": "object"
+        },
+        {
+          "name": "runtimeId",
+          "type": "string"
+        },
+        {
+          "name": "nativeWindowHandle",
+          "type": "string"
+        },
+        {
+          "name": "windowTitle",
+          "type": "string"
+        },
+        {
+          "name": "processId",
+          "type": "integer"
+        },
+        {
+          "name": "processName",
+          "type": "string"
+        },
+        {
+          "name": "isEnabled",
+          "type": "boolean"
+        },
+        {
+          "name": "isOffscreen",
+          "type": "boolean"
+        },
+        {
+          "name": "hasKeyboardFocus",
+          "type": "boolean"
+        },
+        {
+          "name": "siblingIndex",
+          "type": "integer"
+        },
+        {
+          "name": "siblingCount",
+          "type": "integer"
+        },
+        {
+          "name": "topHwnd",
+          "type": "string"
+        },
+        {
+          "name": "rootHwnd",
+          "type": "string"
+        },
+        {
+          "name": "expectRoot",
+          "type": "string"
+        },
+        {
+          "name": "expectAlive",
+          "type": "boolean"
+        },
+        {
+          "name": "expectRect",
+          "type": "object"
+        },
+        {
+          "name": "topProcessId",
+          "type": "integer"
+        },
+        {
+          "name": "topProcessName",
+          "type": "string"
+        },
+        {
+          "name": "topWindowClass",
+          "type": "string"
+        },
+        {
+          "name": "covered",
+          "type": "boolean"
+        },
+        {
+          "name": "ancestors",
+          "type": "array"
+        }
+      ]
+    },
+    "provenance.schema.json": {
+      "id": "deskmark.provenance/1",
+      "required": [
+        "provenance"
+      ],
+      "properties": [
+        {
+          "name": "provenance",
+          "type": "ref"
+        },
+        {
+          "name": "tookMs",
+          "type": "integer"
+        },
+        {
+          "name": "pid",
+          "type": "integer"
+        },
+        {
+          "name": "exe",
+          "type": "string"
+        },
+        {
+          "name": "cmdline",
+          "type": "string"
+        },
+        {
+          "name": "parent",
+          "type": "object"
+        },
+        {
+          "name": "pageTitle",
+          "type": "string"
+        },
+        {
+          "name": "windowClass",
+          "type": "string"
+        },
+        {
+          "name": "url",
+          "type": "string"
+        },
+        {
+          "name": "docs",
+          "type": "array"
+        },
+        {
+          "name": "reasons",
+          "type": "array"
+        }
+      ]
+    },
+    "toast.schema.json": {
+      "id": "deskmark.toast/1",
+      "required": [
+        "toast",
+        "ok",
+        "shown",
+        "quiet",
+        "ms",
+        "tookMs",
+        "rect"
+      ],
+      "properties": [
+        {
+          "name": "toast",
+          "type": "ref"
+        },
+        {
+          "name": "ok",
+          "type": "boolean"
+        },
+        {
+          "name": "shown",
+          "type": "boolean"
+        },
+        {
+          "name": "quiet",
+          "type": "boolean"
+        },
+        {
+          "name": "text",
+          "type": "string"
+        },
+        {
+          "name": "ms",
+          "type": "integer"
+        },
+        {
+          "name": "tookMs",
+          "type": "integer"
+        },
+        {
+          "name": "hwnd",
+          "type": "string"
+        },
+        {
+          "name": "scale",
+          "type": "number"
+        },
+        {
+          "name": "scaleVia",
+          "type": "enum:shcore|monitor-not-found|dpi-call-failed|default-1.0|"
+        },
+        {
+          "name": "rect",
+          "type": "object"
+        }
+      ]
+    }
+  },
+  "sample": {
+    "id": "dm-20261227-b75ddb",
+    "top_keys": [
+      "schema",
+      "id",
+      "createdAt",
+      "note",
+      "intent",
+      "source",
+      "status",
+      "target",
+      "anchors",
+      "capture",
+      "provenance",
+      "evidence",
+      "updatedAt",
+      "assets",
+      "delivery"
+    ],
+    "target_kind": "uia",
+    "strength": "strong",
+    "images": [
+      "target:120x80",
+      "context:560x520",
+      "window:640x420"
+    ],
+    "degraded": [
+      "provenance.url"
+    ]
+  }
+}

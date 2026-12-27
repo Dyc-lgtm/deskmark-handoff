@@ -1,0 +1,57 @@
+{
+  "probe": "deskmark.probe/2",
+  "point": {
+    "x": 432,
+    "y": 302
+  },
+  "monitor": "\\\\.\\DISPLAY1",
+  "scale": 1.25,
+  "controlType": "ControlType.Pane",
+  "localizedControlType": "pane",
+  "automationId": "46074186",
+  "name": "",
+  "className": "WindowsForms10.Window.8.app.0.3b1aea_r13_ad1",
+  "framework": "WinForm",
+  "value": "",
+  "clickable": true,
+  "rect": {
+    "x": 372,
+    "y": 262,
+    "w": 120,
+    "h": 80
+  },
+  "runtimeId": "",
+  "nativeWindowHandle": "46074186",
+  "windowTitle": "",
+  "processId": 34840,
+  "processName": "powershell",
+  "isEnabled": true,
+  "isOffscreen": false,
+  "hasKeyboardFocus": false,
+  "ancestors": [
+    {
+      "controlType": "ControlType.Window",
+      "automationId": "",
+      "name": "DeskMark sandbox",
+      "className": "WindowsForms10.Window.8.app.0.3b1aea_r13_ad1",
+      "nativeWindowHandle": "37817876",
+      "siblingIndex": 0
+    },
+    {
+      "controlType": "ControlType.Pane",
+      "automationId": "",
+      "name": "",
+      "className": "#32769",
+      "nativeWindowHandle": "65548",
+      "siblingIndex": 0
+    }
+  ],
+  "siblingIndex": 0,
+  "siblingCount": 2,
+  "rootHwnd": "37817876",
+  "topHwnd": "37817876",
+  "topProcessId": 34840,
+  "topProcessName": "powershell",
+  "topWindowClass": "WindowsForms10.Window.8.app.0.3b1aea_r13_ad1",
+  "covered": false
+}

@@ -1,0 +1,26 @@
+{
+  "note": [
+    "代码文件行数阈值唯一来源（DM-002）。check 与 size-audit 只读这里，不许在工具代码里各写一份。",
+    "口径来自 1042 于 2026-12-10 的拍板（400 警告 / 800 红线），本项目从第 0 天就生效，不给存量豁免。",
+    "比 1042 更严的两处：① 新建文件同样吃这两条线，不因为「先跑起来再说」放行；② PowerShell 不再单独给 4500/5000 的宽档，",
+    "  探针脚本超过 600 行说明有逻辑该挪回 Node，判红。",
+    "到顶的正确做法是按职责拆文件，不是抬线；抬线要走一次 ADR 并留记录。"
+  ],
+  "exempt": [
+    "^tests/",
+    "\\.(test|contract)\\.cjs$",
+    "\\.(json|md|txt|csv|map)$",
+    "^var/"
+  ],
+  "roles": [
+    { "name": "ps-probe", "pattern": "\\.(ps1|psm1)$", "warn": 400, "hard": 600 },
+    { "name": "gate", "pattern": "^tools/gate/", "warn": 300, "hard": 450 },
+    { "name": "core", "pattern": "^core/", "warn": 400, "hard": 800 },
+    { "name": "plugins", "pattern": "^plugins/", "warn": 400, "hard": 800 },
+    { "name": "picker", "pattern": "^picker/", "warn": 400, "hard": 800 },
+    { "name": "file", "pattern": "", "warn": 400, "hard": 800 }
+  ],
+  "reason": {
+    "gate": "闸门自己超线就没人敢改它；工具代码天然可以拆成 checks-* 一块一块。"
+  }
+}

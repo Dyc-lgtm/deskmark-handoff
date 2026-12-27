@@ -1,0 +1,45 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "deskmark.provenance/1",
+  "title": "门牌探针一次的输出（取证用，不是对外契约）",
+  "description": "picker/provenance.ps1 的一次运行结果：目标进程的可执行文件、命令行、父进程，以及从标题/命令行/元素文本里挖出来的文件路径与 URL。挖不到也要留 reasons 说清为什么挖不到（ADR-0004：缺什么必须写在明处）。必须被 picker/provenance.cjs 实际校验（DM-004）。",
+  "type": "object",
+  "required": ["provenance"],
+  "properties": {
+    "provenance": { "const": "deskmark.provenance/1" },
+    "tookMs": { "type": "integer", "minimum": 0, "maximum": 600000 },
+    "pid": { "type": "integer", "minimum": 0, "maximum": 2147483647 },
+    "exe": { "type": "string", "maxLength": 500 },
+    "cmdline": { "type": "string", "maxLength": 2000 },
+    "parent": {
+      "type": "object",
+      "properties": {
+        "pid": { "type": "integer", "minimum": 0, "maximum": 2147483647 },
+        "name": { "type": "string", "maxLength": 120 }
+      }
+    },
+    "pageTitle": { "type": "string", "maxLength": 300 },
+    "windowClass": { "type": "string", "maxLength": 120 },
+    "url": { "type": "string", "maxLength": 600 },
+    "docs": {
+      "type": "array",
+      "maxItems": 12,
+      "items": {
+        "type": "object",
+        "required": ["path", "via"],
+        "properties": {
+          "path": { "type": "string", "minLength": 1, "maxLength": 500 },
+          "via": { "enum": ["cmdline", "title", "uia-value", "cdp", "file-target", "manual"] },
+          "exists": { "type": "boolean" },
+          "line": { "type": "integer", "minimum": 1, "maximum": 10000000 },
+          "column": { "type": "integer", "minimum": 1, "maximum": 1000000 }
+        }
+      }
+    },
+    "reasons": {
+      "type": "array",
+      "maxItems": 8,
+      "items": { "type": "string", "minLength": 1, "maxLength": 300 }
+    }
+  }
+}
