@@ -1,0 +1,63 @@
+{
+  "schema": "deskmark.annotation/1",
+  "id": "dm-20261227-da9921",
+  "createdAt": "2026-12-27T10:09:05.167Z",
+  "note": "这里少一个搜索框",
+  "intent": "request",
+  "source": "picker",
+  "status": "dead",
+  "updatedAt": "2026-12-27T10:16:05.435Z",
+  "target": {
+    "kind": "uia",
+    "app": { "process": "explorer", "framework": "DirectUI", "pid": 1620, "elementAccess": true },
+    "element": {
+      "controlType": "StatusBar",
+      "automationId": "StatusBarModuleInner",
+      "name": "状态栏",
+      "className": "StatusBarModuleInner",
+      "nativeWindowHandle": "0",
+      "clickable": true,
+      "rect": { "x": 526, "y": 1308, "w": 1669, "h": 31 },
+      "ancestors": [
+        { "controlType": "Pane", "className": "DUIViewWndClassName" },
+        { "controlType": "Pane", "name": "adapters", "className": "ShellTabWindowClass" },
+        { "controlType": "Window", "name": "adapters - 文件资源管理器", "className": "CabinetWClass" }
+      ]
+    },
+    "region": { "rect": { "x": 526, "y": 1308, "w": 1669, "h": 31 }, "scale": 1.25, "monitor": "\\\\.\\DISPLAY1" }
+  },
+  "anchors": {
+    "fingerprint": "sha1:b20af3165161de580149f9ca2ed9427c72ecc8a2",
+    "strength": "exact",
+    "reason": "应用自己命名的控件（AutomationId+Framework）",
+    "parts": {
+      "framework": "DirectUI",
+      "controlType": "StatusBar",
+      "automationId": "StatusBarModuleInner",
+      "name": "状态栏",
+      "className": "StatusBarModuleInner",
+      "ancestorPath": "Pane/duiviewwndclassname>Pane/shelltabwindowclass>Window/cabinetwclass>Pane/#32769"
+    }
+  },
+  "assets": { "readme": "annotation.md" },
+  "delivery": {
+    "last": {
+      "at": "2026-12-27T10:16:05.432Z",
+      "channel": "clipboard",
+      "result": "dead",
+      "target": "local-cli",
+      "matched": "Button “Model: DeepSeek V4.1 Flash 1214 High” (AutomationId=base-ui-_r_1011_, Class=cursor-pointer relative inline-flex items-center justify-center w-[var(--fit-width,fit-content)]) @ Capy · Chrome",
+      "elapsedMs": 922
+    },
+    "history": [
+      {
+        "at": "2026-12-27T10:16:05.432Z",
+        "channel": "clipboard",
+        "result": "dead",
+        "target": "local-cli",
+        "matched": "Button “Model: DeepSeek V4.1 Flash 1214 High” @ Capy · Chrome",
+        "elapsedMs": 922
+      }
+    ]
+  }
+}

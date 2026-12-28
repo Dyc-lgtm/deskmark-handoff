@@ -1,0 +1,29 @@
+{
+  "_note": [
+    "目录归属唯一真源（DM-003/DM-006）。check.cjs 拿它做三件事：",
+    "① 顶层目录必须在这里登记，未登记即红；② runtime=true 的目录不得被 git 跟踪（源码与数据分离）；",
+    "③ immutable 路径被改动即红。改归属只改这里，不改工具代码。"
+  ],
+  "top": {
+    "core": { "owner": "匣子内核", "duty": "标注对象构造/校验/存储/渲染/重定位匹配", "mayImport": ["schema"] },
+    "picker": { "owner": "桌面取元素", "duty": "UIA 探针与圈选，输出归一化成 target/anchors", "mayImport": ["core", "schema"] },
+    "plugins": { "owner": "适配层", "duty": "把同一条标注投给各 Agent（MCP/harness/剪贴板）", "mayImport": ["core", "schema"] },
+    "cli": { "owner": "本机命令编排", "duty": "把探针+内核串成一条动作（存/发/回执），适配器复用这里的 sendOne", "mayImport": ["core", "picker", "schema"] },
+    "schema": { "owner": "契约真源", "duty": "JSON Schema，必须被 core/picker 实际消费", "mayImport": [] },
+    "tools": { "owner": "工程闸门", "duty": "检查、钩子、认领、影响面", "mayImport": ["schema"] },
+    "tests": { "owner": "跨链测试", "duty": "契约/等价/闸门反演", "mayImport": ["core", "picker", "plugins", "schema", "tools"] },
+    "docs": { "owner": "决策与契约说明", "duty": "ADR/契约/翻车记录/认领台账", "mayImport": [] },
+    "var": { "owner": "运行数据", "duty": "匣子落盘/日志/构建产物，永不入库", "runtime": true, "mayImport": [] }
+  },
+  "contractPaths": [
+    "schema/",
+    "docs/contract/"
+  ],
+  "contractRule": "改动契约面（schema/ 与 docs/contract/）的那一笔提交必须同笔带上测试改动，否则判红（DM-004/DM-005）。改契约是允许的，静默改契约不允许。",
+  "neverTrack": [
+    "var/",
+    ".env",
+    "*.pfx",
+    "*.key"
+  ]
+}

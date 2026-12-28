@@ -1,0 +1,147 @@
+﻿{
+    "summary":  {
+                    "points":  1,
+                    "measured":  1,
+                    "rounds":  1,
+                    "apis":  "both",
+                    "clsid":  "e22ad333-b25f-460c-83d0-0581107395c9",
+                    "agreement":  {
+                                      "compared":  15,
+                                      "same":  15,
+                                      "rate":  1
+                                  },
+                    "unusable":  false,
+                    "singleApi":  false,
+                    "walk":  {
+                                 "cap":  40,
+                                 "scope":  4,
+                                 "rows":  1,
+                                 "paired":  0,
+                                 "pairFail":  28,
+                                 "elems3":  34,
+                                 "elems2":  28,
+                                 "perElem3":  null,
+                                 "perElem2":  null,
+                                 "fill":  {
+
+                                          }
+                             },
+                    "validAttrs":  {
+                                       "uia3_per_point":  9,
+                                       "uia2_per_point":  9
+                                   },
+                    "modeCounts":  {
+                                       "point":  0,
+                                       "handle":  1
+                                   },
+                    "entryMs":  {
+                                    "uia3_first_median":  62.14,
+                                    "uia2_first_median":  191.75,
+                                    "uia3_all_median":  62.14,
+                                    "uia2_all_median":  191.75
+                                },
+                    "subtree":  {
+                                    "scope":  0,
+                                    "rows":  0,
+                                    "uia2_err":  0,
+                                    "uia3_more":  0,
+                                    "uia2_more":  0,
+                                    "differ":  0
+                                },
+                    "propIds":  {
+                                    "name":  30005,
+                                    "automationId":  30011,
+                                    "className":  30012,
+                                    "frameworkId":  30024,
+                                    "controlType":  30003,
+                                    "helpText":  30013,
+                                    "itemStatus":  30026,
+                                    "itemType":  30021,
+                                    "localizedControlType":  30004,
+                                    "acceleratorKey":  30006,
+                                    "isEnabled":  30010,
+                                    "isOffscreen":  30022,
+                                    "nativeWindowHandle":  30020,
+                                    "processId":  30002
+                                }
+                },
+    "rows":  [
+                 {
+                     "label":  "walk",
+                     "family":  "WPF",
+                     "mode":  "handle",
+                     "x":  0,
+                     "y":  0,
+                     "hwnd":  "9833348",
+                     "valid3":  9,
+                     "valid2":  9,
+                     "ms3_first":  62.14,
+                     "ms2_first":  191.75,
+                     "ms3":  [
+                                 62.14
+                             ],
+                     "ms2":  [
+                                 191.75
+                             ],
+                     "walk":  {
+                                  "uia3":  34,
+                                  "uia2":  28,
+                                  "paired":  0,
+                                  "pairFail":  28,
+                                  "valid3":  0,
+                                  "valid2":  0
+                              },
+                     "uia3":  {
+                                  "name":  "r24 wpf",
+                                  "automationId":  "",
+                                  "className":  "Window",
+                                  "frameworkId":  "WPF",
+                                  "controlType":  "50032",
+                                  "helpText":  "",
+                                  "itemStatus":  "",
+                                  "itemType":  "",
+                                  "localizedControlType":  "窗口",
+                                  "acceleratorKey":  "",
+                                  "isEnabled":  "True",
+                                  "isOffscreen":  "False",
+                                  "nativeWindowHandle":  "9833348",
+                                  "processId":  "36868",
+                                  "runtimeId":  "42.9833348"
+                              },
+                     "uia2":  {
+                                  "name":  "r24 wpf",
+                                  "automationId":  "",
+                                  "className":  "Window",
+                                  "frameworkId":  "WPF",
+                                  "controlType":  "50032",
+                                  "helpText":  "",
+                                  "itemStatus":  "",
+                                  "itemType":  "",
+                                  "localizedControlType":  "窗口",
+                                  "acceleratorKey":  "",
+                                  "isEnabled":  "True",
+                                  "isOffscreen":  "False",
+                                  "nativeWindowHandle":  "9833348",
+                                  "processId":  "36868",
+                                  "runtimeId":  "42.9833348"
+                              },
+                     "agree":  {
+                                   "name":  true,
+                                   "automationId":  true,
+                                   "className":  true,
+                                   "frameworkId":  true,
+                                   "controlType":  true,
+                                   "helpText":  true,
+                                   "itemStatus":  true,
+                                   "itemType":  true,
+                                   "localizedControlType":  true,
+                                   "acceleratorKey":  true,
+                                   "isEnabled":  true,
+                                   "isOffscreen":  true,
+                                   "nativeWindowHandle":  true,
+                                   "processId":  true,
+                                   "runtimeId":  true
+                               }
+                 }
+             ]
+}

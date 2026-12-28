@@ -1,0 +1,171 @@
+{
+  "note": [
+    "规则清单唯一真源。每条必须有 status 与 handler；handler 名字必须出现在 check.cjs 的 HANDLERS 里，否则闸门红",
+    "（学 1042：『名称白名单不算实现』——把“看起来有检查”变成机器能拆穿的假账）。",
+    "status: implemented=有真 handler；ai-review=自动化不可靠，靠人/技能走查（critical 时 release 阻断）；not-implemented=明确缺口，critical 时直接失败。",
+    "DM-018 与 DM-006 共用 paths handler：2026-12-27 首笔之前发现两条都是纸面规矩——git status 把 docs/决策/ 打成八进制转义、且 neverTrack 只在 json 里写不算拦住。现在都按工作树取证（首笔之前 tracked 为空也算），反演腿在 tests/gate-selftest.cjs 判据九。",
+    "DM-007 于 2026-12-27 随 ADR-0004 换口径：v1 那条「投递时现算 hit」把可用性绑回桌面，团长判为生死线违规（关掉原窗口后拖进 Agent 照样能用才算数）。现在四腿：发送链路禁碰探针/子进程、回执枚举锁 delivered/rendered/failed、现场五态锁 present/moved/occluded/gone/unknown、写死 result:'delivered' 判红。反演腿在 tests/gate-selftest.cjs 判据八。"
+  ],
+  "rules": [
+    {
+      "id": "DM-001",
+      "level": "NEVER",
+      "title": "密钥/明文不进代码、文档、提交",
+      "status": "implemented",
+      "handler": "secret-scan",
+      "critical": true
+    },
+    {
+      "id": "DM-002",
+      "level": "MUST",
+      "title": "新文件 ≤400 警告 / 800 红线，闸门自管档更严",
+      "status": "implemented",
+      "handler": "size-caps",
+      "critical": true
+    },
+    {
+      "id": "DM-003",
+      "level": "MUST",
+      "title": "顶层目录必须在 docs/ownership.json 登记职责",
+      "status": "implemented",
+      "handler": "ownership",
+      "critical": true
+    },
+    {
+      "id": "DM-004",
+      "level": "MUST",
+      "title": "schema 必须被运行时代码实际消费，孤儿 schema 判红",
+      "status": "implemented",
+      "handler": "schema-live",
+      "critical": true
+    },
+    {
+      "id": "DM-005",
+      "level": "MUST",
+      "title": "每条对外链有契约测试并登记进 test-manifest；空清单不得 PASS",
+      "status": "implemented",
+      "handler": "tests",
+      "critical": true
+    },
+    {
+      "id": "DM-006",
+      "level": "MUST",
+      "title": "源码与运行数据分离，var/ 与 neverTrack 不得入库",
+      "status": "implemented",
+      "handler": "paths",
+      "critical": true
+    },
+    {
+      "id": "DM-007",
+      "level": "MUST",
+      "title": "卷宗自包含：发送链路禁扫桌面；回执三态与现场五态分家；无通道回执不得宣称已送达",
+      "status": "implemented",
+      "handler": "relocate",
+      "critical": true
+    },
+    {
+      "id": "DM-008",
+      "level": "MUST",
+      "title": "例外必须有 ADR（背景/选项/结论/代价/复查）",
+      "status": "implemented",
+      "handler": "adr",
+      "critical": false
+    },
+    {
+      "id": "DM-009",
+      "level": "MUST",
+      "title": "提交信息格式：域: 一句话 + claim/tests/rollback 尾注",
+      "status": "implemented",
+      "handler": "commit-msg",
+      "critical": true
+    },
+    {
+      "id": "DM-010",
+      "level": "SHOULD",
+      "title": "返工当场写进 docs/lessons/，判据落点必须存在",
+      "status": "implemented",
+      "handler": "lessons",
+      "critical": false
+    },
+    {
+      "id": "DM-011",
+      "level": "MUST",
+      "title": ".ps1 必须 UTF-8 BOM + CRLF（PS 5.1 无 BOM 当 ANSI 读会乱码）",
+      "status": "implemented",
+      "handler": "ps-encoding",
+      "critical": true
+    },
+    {
+      "id": "DM-012",
+      "level": "MUST",
+      "title": "规则清单与真实 handler 绑定，禁止假账",
+      "status": "implemented",
+      "handler": "rules-consistency",
+      "critical": true
+    },
+    {
+      "id": "DM-013",
+      "level": "MUST",
+      "title": "依赖单向 plugins/picker → core；core 不得反向 import 适配层",
+      "status": "implemented",
+      "handler": "deps",
+      "critical": true
+    },
+    {
+      "id": "DM-014",
+      "level": "MUST",
+      "title": "闸门自己要有反例：每条判据必须至少一次『注入违规→变红』实测",
+      "status": "implemented",
+      "handler": "gate-selftest",
+      "critical": true
+    },
+    {
+      "id": "DM-015",
+      "level": "SHOULD",
+      "title": "一次一条链、一次一件事",
+      "status": "ai-review",
+      "handler": null,
+      "critical": true
+    },
+    {
+      "id": "DM-016",
+      "level": "SHOULD",
+      "title": "不造假：没测过不写已验证",
+      "status": "ai-review",
+      "handler": null,
+      "critical": true
+    },
+    {
+      "id": "DM-017",
+      "level": "SHOULD",
+      "title": "一个文件一个变更理由；共享层第三次使用才抽",
+      "status": "ai-review",
+      "handler": null,
+      "critical": false
+    },
+    {
+      "id": "DM-018",
+      "level": "MUST",
+      "title": "目录名一律 ASCII（文件名可用中文）；neverTrack 必须真被 git 忽略",
+      "status": "implemented",
+      "handler": "paths",
+      "critical": false
+    },
+    {
+      "id": "DM-019",
+      "level": "MUST",
+      "title": ".ps1 的参数名不得被只差大小写的赋值盖掉（PowerShell 变量名不分大小写，阈值会静默失效）",
+      "status": "implemented",
+      "handler": "ps-param-shadow",
+      "critical": true
+    },
+    {
+      "id": "DM-020",
+      "level": "MUST",
+      "title": "overlay.ps1 回吐的字段与 overlay.schema.json 一一对应（缺字段＝桥整条拒收）",
+      "status": "implemented",
+      "handler": "overlay-fields",
+      "critical": true
+    }
+  ]
+}

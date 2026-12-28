@@ -1,0 +1,611 @@
+{
+ "at": "2026-12-28T06:25:48.749Z",
+ "geom": {
+  "left": 880,
+  "top": 120,
+  "width": 780,
+  "height": 560
+ },
+ "rootA": "1446266",
+ "rootB": "463092",
+ "newProcess": true,
+ "exactRate": 0.3333333333333333,
+ "exactA": [
+  "panel",
+  "edit",
+  "label",
+  "check",
+  "combo"
+ ],
+ "exactB": [
+  "panel",
+  "edit",
+  "label",
+  "check",
+  "combo"
+ ],
+ "recall": 1,
+ "nRecall": 15,
+ "recallRows": [
+  {
+   "id": "panel",
+   "state": "present",
+   "basis": "fingerprint",
+   "ok": true,
+   "why": []
+  },
+  {
+   "id": "btn",
+   "state": "present",
+   "basis": "fingerprint",
+   "ok": true,
+   "why": []
+  },
+  {
+   "id": "edit",
+   "state": "present",
+   "basis": "fingerprint",
+   "ok": true,
+   "why": []
+  },
+  {
+   "id": "label",
+   "state": "present",
+   "basis": "fingerprint",
+   "ok": true,
+   "why": []
+  },
+  {
+   "id": "row",
+   "state": "present",
+   "basis": "fingerprint",
+   "ok": true,
+   "why": []
+  },
+  {
+   "id": "fileA",
+   "state": "present",
+   "basis": "fingerprint",
+   "ok": true,
+   "why": []
+  },
+  {
+   "id": "fileB",
+   "state": "present",
+   "basis": "fingerprint",
+   "ok": true,
+   "why": []
+  },
+  {
+   "id": "dup0",
+   "state": "present",
+   "basis": "fingerprint",
+   "ok": true,
+   "why": []
+  },
+  {
+   "id": "dup1",
+   "state": "present",
+   "basis": "fingerprint",
+   "ok": true,
+   "why": []
+  },
+  {
+   "id": "dup2",
+   "state": "present",
+   "basis": "fingerprint",
+   "ok": true,
+   "why": []
+  },
+  {
+   "id": "dup3",
+   "state": "present",
+   "basis": "fingerprint",
+   "ok": true,
+   "why": []
+  },
+  {
+   "id": "dup4",
+   "state": "present",
+   "basis": "fingerprint",
+   "ok": true,
+   "why": []
+  },
+  {
+   "id": "check",
+   "state": "present",
+   "basis": "fingerprint",
+   "ok": true,
+   "why": []
+  },
+  {
+   "id": "combo",
+   "state": "present",
+   "basis": "fingerprint",
+   "ok": true,
+   "why": []
+  },
+  {
+   "id": "list",
+   "state": "present",
+   "basis": "fingerprint",
+   "ok": true,
+   "why": []
+  }
+ ],
+ "negSame": {
+  "label": "同程",
+  "rows": [
+   {
+    "pair": "panel→btn",
+    "state": "gone",
+    "basis": "none",
+    "falseAccept": false
+   },
+   {
+    "pair": "btn→edit",
+    "state": "gone",
+    "basis": "none",
+    "falseAccept": false
+   },
+   {
+    "pair": "edit→label",
+    "state": "gone",
+    "basis": "none",
+    "falseAccept": false
+   },
+   {
+    "pair": "label→row",
+    "state": "gone",
+    "basis": "none",
+    "falseAccept": false
+   },
+   {
+    "pair": "row→fileA",
+    "state": "gone",
+    "basis": "none",
+    "falseAccept": false
+   },
+   {
+    "pair": "fileA→fileB",
+    "state": "unknown",
+    "basis": "identity",
+    "falseAccept": false
+   },
+   {
+    "pair": "fileB→dup0",
+    "state": "unknown",
+    "basis": "identity",
+    "falseAccept": false
+   },
+   {
+    "pair": "dup0→dup1",
+    "state": "unknown",
+    "basis": "identity",
+    "falseAccept": false
+   },
+   {
+    "pair": "dup1→dup2",
+    "state": "unknown",
+    "basis": "identity",
+    "falseAccept": false
+   },
+   {
+    "pair": "dup2→dup3",
+    "state": "unknown",
+    "basis": "identity",
+    "falseAccept": false
+   },
+   {
+    "pair": "dup3→dup4",
+    "state": "unknown",
+    "basis": "identity",
+    "falseAccept": false
+   },
+   {
+    "pair": "dup4→check",
+    "state": "gone",
+    "basis": "none",
+    "falseAccept": false
+   },
+   {
+    "pair": "check→combo",
+    "state": "gone",
+    "basis": "none",
+    "falseAccept": false
+   },
+   {
+    "pair": "combo→list",
+    "state": "gone",
+    "basis": "none",
+    "falseAccept": false
+   },
+   {
+    "pair": "list→panel",
+    "state": "gone",
+    "basis": "none",
+    "falseAccept": false
+   }
+  ],
+  "n": 15,
+  "fa": 0,
+  "fpr": 0
+ },
+ "negCross": {
+  "label": "跨程",
+  "rows": [
+   {
+    "pair": "panel→btn",
+    "state": "gone",
+    "basis": "none",
+    "falseAccept": false
+   },
+   {
+    "pair": "btn→edit",
+    "state": "gone",
+    "basis": "none",
+    "falseAccept": false
+   },
+   {
+    "pair": "edit→label",
+    "state": "gone",
+    "basis": "none",
+    "falseAccept": false
+   },
+   {
+    "pair": "label→row",
+    "state": "gone",
+    "basis": "none",
+    "falseAccept": false
+   },
+   {
+    "pair": "row→fileA",
+    "state": "gone",
+    "basis": "none",
+    "falseAccept": false
+   },
+   {
+    "pair": "fileA→fileB",
+    "state": "unknown",
+    "basis": "identity",
+    "falseAccept": false
+   },
+   {
+    "pair": "fileB→dup0",
+    "state": "unknown",
+    "basis": "identity",
+    "falseAccept": false
+   },
+   {
+    "pair": "dup0→dup1",
+    "state": "unknown",
+    "basis": "identity",
+    "falseAccept": false
+   },
+   {
+    "pair": "dup1→dup2",
+    "state": "unknown",
+    "basis": "identity",
+    "falseAccept": false
+   },
+   {
+    "pair": "dup2→dup3",
+    "state": "unknown",
+    "basis": "identity",
+    "falseAccept": false
+   },
+   {
+    "pair": "dup3→dup4",
+    "state": "unknown",
+    "basis": "identity",
+    "falseAccept": false
+   },
+   {
+    "pair": "dup4→check",
+    "state": "gone",
+    "basis": "none",
+    "falseAccept": false
+   },
+   {
+    "pair": "check→combo",
+    "state": "gone",
+    "basis": "none",
+    "falseAccept": false
+   },
+   {
+    "pair": "combo→list",
+    "state": "gone",
+    "basis": "none",
+    "falseAccept": false
+   },
+   {
+    "pair": "list→panel",
+    "state": "gone",
+    "basis": "none",
+    "falseAccept": false
+   }
+  ],
+  "n": 15,
+  "fa": 0,
+  "fpr": 0
+ },
+ "fpr": 0,
+ "nNeg": 15,
+ "nmin": 12,
+ "sampleSufficient": true,
+ "roll": {
+  "exactRate": 0.8666666666666667,
+  "exactN": 13,
+  "n": 15,
+  "recall": 1,
+  "nRecall": 15,
+  "neg": {
+   "fa": 0,
+   "n": 15,
+   "fpr": 0
+  },
+  "recallRows": [
+   {
+    "id": "panel",
+    "state": "present",
+    "basis": "fingerprint",
+    "ok": true
+   },
+   {
+    "id": "btn",
+    "state": "present",
+    "basis": "fingerprint",
+    "ok": true
+   },
+   {
+    "id": "edit",
+    "state": "present",
+    "basis": "fingerprint",
+    "ok": true
+   },
+   {
+    "id": "label",
+    "state": "present",
+    "basis": "fingerprint",
+    "ok": true
+   },
+   {
+    "id": "row",
+    "state": "present",
+    "basis": "fingerprint",
+    "ok": true
+   },
+   {
+    "id": "fileA",
+    "state": "present",
+    "basis": "fingerprint",
+    "ok": true
+   },
+   {
+    "id": "fileB",
+    "state": "present",
+    "basis": "fingerprint",
+    "ok": true
+   },
+   {
+    "id": "dup0",
+    "state": "present",
+    "basis": "fingerprint",
+    "ok": true
+   },
+   {
+    "id": "dup1",
+    "state": "present",
+    "basis": "fingerprint",
+    "ok": true
+   },
+   {
+    "id": "dup2",
+    "state": "present",
+    "basis": "fingerprint",
+    "ok": true
+   },
+   {
+    "id": "dup3",
+    "state": "present",
+    "basis": "fingerprint",
+    "ok": true
+   },
+   {
+    "id": "dup4",
+    "state": "present",
+    "basis": "fingerprint",
+    "ok": true
+   },
+   {
+    "id": "check",
+    "state": "present",
+    "basis": "fingerprint",
+    "ok": true
+   },
+   {
+    "id": "combo",
+    "state": "present",
+    "basis": "fingerprint",
+    "ok": true
+   },
+   {
+    "id": "list",
+    "state": "present",
+    "basis": "fingerprint",
+    "ok": true
+   }
+  ],
+  "rows": [
+   {
+    "id": "panel",
+    "rolled": false,
+    "why": "自己已命名",
+    "before": "exact",
+    "after": "exact",
+    "secondPass": "exact",
+    "afterAid": "dup2"
+   },
+   {
+    "id": "btn",
+    "rolled": true,
+    "why": "卷到 Button/btn",
+    "before": "strong",
+    "after": "exact",
+    "secondPass": "exact",
+    "afterAid": "btn"
+   },
+   {
+    "id": "edit",
+    "rolled": false,
+    "why": "自己已命名",
+    "before": "exact",
+    "after": "exact",
+    "secondPass": "exact",
+    "afterAid": "editNote"
+   },
+   {
+    "id": "label",
+    "rolled": false,
+    "why": "自己已命名",
+    "before": "exact",
+    "after": "exact",
+    "secondPass": "exact",
+    "afterAid": "hintText"
+   },
+   {
+    "id": "row",
+    "rolled": false,
+    "why": "命中层不是内容性节点(window)，卷了会把一排压成一个",
+    "before": "strong",
+    "after": "strong",
+    "secondPass": "strong",
+    "afterAid": ""
+   },
+   {
+    "id": "fileA",
+    "rolled": true,
+    "why": "卷到 Button/fileA",
+    "before": "strong",
+    "after": "exact",
+    "secondPass": "exact",
+    "afterAid": "fileA"
+   },
+   {
+    "id": "fileB",
+    "rolled": true,
+    "why": "卷到 Button/fileB",
+    "before": "strong",
+    "after": "exact",
+    "secondPass": "exact",
+    "afterAid": "fileB"
+   },
+   {
+    "id": "dup0",
+    "rolled": true,
+    "why": "卷到 Button/dup0",
+    "before": "strong",
+    "after": "exact",
+    "secondPass": "exact",
+    "afterAid": "dup0"
+   },
+   {
+    "id": "dup1",
+    "rolled": true,
+    "why": "卷到 Button/dup1",
+    "before": "strong",
+    "after": "exact",
+    "secondPass": "exact",
+    "afterAid": "dup1"
+   },
+   {
+    "id": "dup2",
+    "rolled": true,
+    "why": "卷到 Button/dup2",
+    "before": "strong",
+    "after": "exact",
+    "secondPass": "exact",
+    "afterAid": "dup2"
+   },
+   {
+    "id": "dup3",
+    "rolled": true,
+    "why": "卷到 Button/dup3",
+    "before": "strong",
+    "after": "exact",
+    "secondPass": "exact",
+    "afterAid": "dup3"
+   },
+   {
+    "id": "dup4",
+    "rolled": true,
+    "why": "卷到 Button/dup4",
+    "before": "strong",
+    "after": "exact",
+    "secondPass": "exact",
+    "afterAid": "dup4"
+   },
+   {
+    "id": "check",
+    "rolled": false,
+    "why": "自己已命名",
+    "before": "exact",
+    "after": "exact",
+    "secondPass": "exact",
+    "afterAid": "chkAttach"
+   },
+   {
+    "id": "combo",
+    "rolled": false,
+    "why": "自己已命名",
+    "before": "exact",
+    "after": "exact",
+    "secondPass": "exact",
+    "afterAid": "cmbPriority"
+   },
+   {
+    "id": "list",
+    "rolled": false,
+    "why": "命中层不是内容性节点(listitem)，卷了会把一排压成一个",
+    "before": "strong",
+    "after": "strong",
+    "secondPass": "strong",
+    "afterAid": ""
+   }
+  ]
+ },
+ "sampledA": [
+  "panel",
+  "btn",
+  "edit",
+  "label",
+  "row",
+  "fileA",
+  "fileB",
+  "dup0",
+  "dup1",
+  "dup2",
+  "dup3",
+  "dup4",
+  "check",
+  "combo",
+  "list"
+ ],
+ "sampledB": [
+  "panel",
+  "btn",
+  "edit",
+  "label",
+  "row",
+  "fileA",
+  "fileB",
+  "dup0",
+  "dup1",
+  "dup2",
+  "dup3",
+  "dup4",
+  "check",
+  "combo",
+  "list"
+ ]
+}

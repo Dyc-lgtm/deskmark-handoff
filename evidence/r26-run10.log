@@ -1,0 +1,123 @@
+=== 第一程：起 WPF 沙箱，采 15 个真 AutomationId 控件 ===
+  handle=1446266 parts=15 skipped=""
+  采到 15/15 点，热读中位 153ms
+  抬顶自检：SetWindowPos 生效 15/15，采到那一下仍带 WS_EX_TOPMOST 15/15，采样时发现已最小化 0/15
+=== 第二程：同位置同标题重开（换新进程），再采同一批控件 ===
+  handle=463092
+  采到 15/15 点，热读中位 152ms
+  抬顶自检：SetWindowPos 生效 15/15，采到那一下仍带 WS_EX_TOPMOST 15/15，采样时发现已最小化 0/15
+  rootHwnd 第一程=1446266 第二程=463092 → 确是换新进程
+
+=== A. exact 层可达性（同程内，逐控件）===
+  panel   ct=Button    aid=dup2        强度=exact 第二程=exact
+  btn     ct=Text      aid=∅           强度=strong 第二程=strong
+  edit    ct=Edit      aid=editNote    强度=exact 第二程=exact
+  label   ct=Text      aid=hintText    强度=exact 第二程=exact
+  row     ct=Window    aid=∅           强度=strong 第二程=strong
+  fileA   ct=Text      aid=∅           强度=strong 第二程=strong
+  fileB   ct=Text      aid=∅           强度=strong 第二程=strong
+  dup0    ct=Text      aid=∅           强度=strong 第二程=strong
+  dup1    ct=Text      aid=∅           强度=strong 第二程=strong
+  dup2    ct=Text      aid=∅           强度=strong 第二程=strong
+  dup3    ct=Text      aid=∅           强度=strong 第二程=strong
+  dup4    ct=Text      aid=∅           强度=strong 第二程=strong
+  check   ct=CheckBox  aid=chkAttach   强度=exact 第二程=exact
+  combo   ct=ComboBox  aid=cmbPriority 强度=exact 第二程=exact
+  list    ct=ListItem  aid=∅           强度=strong 第二程=strong
+  exact 率：第一程 5/15，第二程 5/15
+
+=== B. 跨重启 Recall（同控件，换新句柄，不带 rootHwnd）===
+  panel  present/fingerprint   算命中  字段差=无
+  btn    present/fingerprint   算命中  字段差=无
+  edit   present/fingerprint   算命中  字段差=无
+  label  present/fingerprint   算命中  字段差=无
+  row    present/fingerprint   算命中  字段差=无
+  fileA  present/fingerprint   算命中  字段差=无
+  fileB  present/fingerprint   算命中  字段差=无
+  dup0   present/fingerprint   算命中  字段差=无
+  dup1   present/fingerprint   算命中  字段差=无
+  dup2   present/fingerprint   算命中  字段差=无
+  dup3   present/fingerprint   算命中  字段差=无
+  dup4   present/fingerprint   算命中  字段差=无
+  check  present/fingerprint   算命中  字段差=无
+  combo  present/fingerprint   算命中  字段差=无
+  list   present/fingerprint   算命中  字段差=无
+
+=== C. 同窗异物负例（假接受率 FPR）===
+  同程 panel 的注解 → btn 的像素               gone/none             拒了 ✓
+  同程 btn 的注解 → edit 的像素                gone/none             拒了 ✓
+  同程 edit 的注解 → label 的像素              gone/none             拒了 ✓
+  同程 label 的注解 → row 的像素               gone/none             拒了 ✓
+  同程 row 的注解 → fileA 的像素               gone/none             拒了 ✓
+  同程 fileA 的注解 → fileB 的像素             unknown/identity      拒了 ✓
+  同程 fileB 的注解 → dup0 的像素              unknown/identity      拒了 ✓
+  同程 dup0 的注解 → dup1 的像素               unknown/identity      拒了 ✓
+  同程 dup1 的注解 → dup2 的像素               unknown/identity      拒了 ✓
+  同程 dup2 的注解 → dup3 的像素               unknown/identity      拒了 ✓
+  同程 dup3 的注解 → dup4 的像素               unknown/identity      拒了 ✓
+  同程 dup4 的注解 → check 的像素              gone/none             拒了 ✓
+  同程 check 的注解 → combo 的像素             gone/none             拒了 ✓
+  同程 combo 的注解 → list 的像素              gone/none             拒了 ✓
+  同程 list 的注解 → panel 的像素              gone/none             拒了 ✓
+  跨程 panel 的注解 → btn 的像素               gone/none             拒了 ✓
+  跨程 btn 的注解 → edit 的像素                gone/none             拒了 ✓
+  跨程 edit 的注解 → label 的像素              gone/none             拒了 ✓
+  跨程 label 的注解 → row 的像素               gone/none             拒了 ✓
+  跨程 row 的注解 → fileA 的像素               gone/none             拒了 ✓
+  跨程 fileA 的注解 → fileB 的像素             unknown/identity      拒了 ✓
+  跨程 fileB 的注解 → dup0 的像素              unknown/identity      拒了 ✓
+  跨程 dup0 的注解 → dup1 的像素               unknown/identity      拒了 ✓
+  跨程 dup1 的注解 → dup2 的像素               unknown/identity      拒了 ✓
+  跨程 dup2 的注解 → dup3 的像素               unknown/identity      拒了 ✓
+  跨程 dup3 的注解 → dup4 的像素               unknown/identity      拒了 ✓
+  跨程 dup4 的注解 → check 的像素              gone/none             拒了 ✓
+  跨程 check 的注解 → combo 的像素             gone/none             拒了 ✓
+  跨程 combo 的注解 → list 的像素              gone/none             拒了 ✓
+  跨程 list 的注解 → panel 的像素              gone/none             拒了 ✓
+  分母为 0 时 FPR 记 null（＝没测到），不折算成 1.00 冒充结论
+
+=== D. 身份上卷（只算数，产品链未改，判据仍按 A/B/C 的现役读数记）===
+  panel  不卷 exact←exact       第二程=exact  自己已命名
+  btn    卷 exact←strong      第二程=exact  卷到 Button/btn
+  edit   不卷 exact←exact       第二程=exact  自己已命名
+  label  不卷 exact←exact       第二程=exact  自己已命名
+  row    不卷 strong←strong     第二程=strong  命中层不是内容性节点(window)，卷了会把一排压成一个
+  fileA  卷 exact←strong      第二程=exact  卷到 Button/fileA
+  fileB  卷 exact←strong      第二程=exact  卷到 Button/fileB
+  dup0   卷 exact←strong      第二程=exact  卷到 Button/dup0
+  dup1   卷 exact←strong      第二程=exact  卷到 Button/dup1
+  dup2   卷 exact←strong      第二程=exact  卷到 Button/dup2
+  dup3   卷 exact←strong      第二程=exact  卷到 Button/dup3
+  dup4   卷 exact←strong      第二程=exact  卷到 Button/dup4
+  check  不卷 exact←exact       第二程=exact  自己已命名
+  combo  不卷 exact←exact       第二程=exact  自己已命名
+  list   不卷 strong←strong     第二程=strong  命中层不是内容性节点(listitem)，卷了会把一排压成一个
+  卷后 panel 的注解 → btn 的像素               gone/none             拒了 ✓
+  卷后 btn 的注解 → edit 的像素                gone/none             拒了 ✓
+  卷后 edit 的注解 → label 的像素              gone/none             拒了 ✓
+  卷后 label 的注解 → row 的像素               gone/none             拒了 ✓
+  卷后 row 的注解 → fileA 的像素               gone/none             拒了 ✓
+  卷后 fileA 的注解 → fileB 的像素             gone/none             拒了 ✓
+  卷后 fileB 的注解 → dup0 的像素              gone/none             拒了 ✓
+  卷后 dup0 的注解 → dup1 的像素               unknown/identity      拒了 ✓
+  卷后 dup1 的注解 → dup2 的像素               unknown/identity      拒了 ✓
+  卷后 dup2 的注解 → dup3 的像素               unknown/identity      拒了 ✓
+  卷后 dup3 的注解 → dup4 的像素               unknown/identity      拒了 ✓
+  卷后 dup4 的注解 → check 的像素              gone/none             拒了 ✓
+  卷后 check 的注解 → combo 的像素             gone/none             拒了 ✓
+  卷后 combo 的注解 → list 的像素              gone/none             拒了 ✓
+  卷后 list 的注解 → panel 的像素              gone/none             拒了 ✓
+  上卷后：exact 0.87（现役 0.33），跨重启 Recall 1.00（现役 1.00），假接受 0.00（0/15）
+  口径：这条腿回答的是"exact 层的天花板由谁给"，不是"改完就过线"。真要落地得把身份上卷写进 core/annotation.cjs，指纹口径随之换 v3（老卷宗的 v2 指纹不能再算命中）——那是产品改动，归团长拍板。
+
+=== 判据结论 ===
+  exact 率=0.33（阈值 ≥0.50，分母 15） ✗
+  跨重启 Recall=1.00（阈值 ≥0.85，分母 15） ✓
+  假接受 FPR=0.00（阈值 ≤0.05，分母 15） ✓；同程 0/15，跨程 0/15
+  跨进程前提：成立（rootHwnd 已换）
+  分母够不够：够（两程各 ≥12 个部位）
+  活/死：未达"活"（逐条见上）
+  没过线的这条（exact 率）已归因：上卷后可到 0.87，现役 0.33 —— 差的是"命中层自己没命名、父级有命名"，属我方取点归因，不是框架天花板（D 腿逐条见上）。
+  没命中的共同原因（按出现次数）：无
+  边界：本表只主张"我方 WPF 沙箱上这条注解链跨重启的表现"，不外推到 WinUI3/UWP（本机那些目标需要提权，见第一轮 E_CALLFROMLW 记录）；负例是"同窗相邻控件"，比跨窗同名更容易被指纹放过，所以 FPR 取严不取宽。
+  明细：D:\DeskMark\var\out\r26\result.json

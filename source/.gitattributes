@@ -1,0 +1,16 @@
+# 换行归一化在仓库里说死，不靠各台机器的 core.autocrlf（全局 autocrlf=true 会把 LF 变 CRLF，
+# 于是同一份内容在两台机器上算出不同 blob 哈希——1042 里查「产物没变」时为此误判过一次）。
+* text=auto eol=lf
+
+# PowerShell 5.1 读无 BOM 的 .ps1 会按 ANSI 解码把中文打烂（DM-011），要求 CRLF，别在 checkout 时被改成 LF
+*.ps1 text eol=crlf
+*.psm1 text eol=crlf
+*.cmd text eol=crlf
+*.bat text eol=crlf
+
+*.png binary
+*.jpg binary
+*.ico binary
+*.dll binary
+*.exe binary
+*.zip binary

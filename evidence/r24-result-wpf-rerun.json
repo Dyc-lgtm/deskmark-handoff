@@ -1,0 +1,1184 @@
+{
+ "at": "2026-12-28T07:07:29.604Z",
+ "report": [
+  {
+   "family": "WinForms",
+   "own": true,
+   "missing": "E_NO_TARGET",
+   "sampled": 0,
+   "usable": 0,
+   "drops": {
+    "notOwner": 0,
+    "error": 0,
+    "retried": 0,
+    "recovered": 0,
+    "minRestored": 0
+   },
+   "tiers": {
+    "exact": 0,
+    "strong": 0,
+    "weak": 0,
+    "pixel-only": 0
+   },
+   "msMedian": null,
+   "msMax": null,
+   "urlHit": 0,
+   "docHit": 0,
+   "plateMsMedian": null,
+   "fields": [],
+   "fieldsEmpty": [
+    "controlType",
+    "localizedControlType",
+    "automationId",
+    "name",
+    "className",
+    "framework",
+    "value",
+    "clickable",
+    "rect",
+    "runtimeId",
+    "nativeWindowHandle",
+    "windowTitle",
+    "processId",
+    "processName",
+    "isEnabled",
+    "isOffscreen",
+    "hasKeyboardFocus",
+    "siblingIndex",
+    "siblingCount",
+    "rootHwnd",
+    "topHwnd",
+    "covered",
+    "ancestors"
+   ],
+   "inv": {
+    "first": {
+     "error": "E_NO_HANDLE"
+    },
+    "stable": true
+   },
+   "rows": []
+  },
+  {
+   "family": "WPF",
+   "own": true,
+   "missing": "",
+   "sampled": 10,
+   "usable": 10,
+   "drops": {
+    "notOwner": 0,
+    "error": 0,
+    "retried": 0,
+    "recovered": 0,
+    "minRestored": 0
+   },
+   "tiers": {
+    "exact": 5,
+    "strong": 5,
+    "weak": 0,
+    "pixel-only": 0
+   },
+   "msMedian": 237.4,
+   "msMax": 2520.8,
+   "urlHit": 0,
+   "docHit": 9,
+   "plateMsMedian": 4199,
+   "fields": [
+    {
+     "field": "controlType",
+     "n": 10,
+     "total": 10
+    },
+    {
+     "field": "localizedControlType",
+     "n": 10,
+     "total": 10
+    },
+    {
+     "field": "automationId",
+     "n": 5,
+     "total": 10
+    },
+    {
+     "field": "name",
+     "n": 8,
+     "total": 10
+    },
+    {
+     "field": "className",
+     "n": 10,
+     "total": 10
+    },
+    {
+     "field": "framework",
+     "n": 10,
+     "total": 10
+    },
+    {
+     "field": "clickable",
+     "n": 10,
+     "total": 10
+    },
+    {
+     "field": "rect",
+     "n": 10,
+     "total": 10
+    },
+    {
+     "field": "nativeWindowHandle",
+     "n": 1,
+     "total": 10
+    },
+    {
+     "field": "windowTitle",
+     "n": 1,
+     "total": 10
+    },
+    {
+     "field": "processId",
+     "n": 10,
+     "total": 10
+    },
+    {
+     "field": "processName",
+     "n": 10,
+     "total": 10
+    },
+    {
+     "field": "isEnabled",
+     "n": 10,
+     "total": 10
+    },
+    {
+     "field": "isOffscreen",
+     "n": 10,
+     "total": 10
+    },
+    {
+     "field": "hasKeyboardFocus",
+     "n": 10,
+     "total": 10
+    },
+    {
+     "field": "siblingIndex",
+     "n": 7,
+     "total": 10
+    },
+    {
+     "field": "siblingCount",
+     "n": 10,
+     "total": 10
+    },
+    {
+     "field": "rootHwnd",
+     "n": 10,
+     "total": 10
+    },
+    {
+     "field": "topHwnd",
+     "n": 10,
+     "total": 10
+    },
+    {
+     "field": "covered",
+     "n": 10,
+     "total": 10
+    },
+    {
+     "field": "ancestors",
+     "n": 10,
+     "total": 10
+    }
+   ],
+   "fieldsEmpty": [
+    "value",
+    "runtimeId"
+   ],
+   "inv": {
+    "first": {
+     "elems3": 34,
+     "elems2": 28,
+     "paired": 0,
+     "pairFail": 28,
+     "agreement": 1,
+     "unusable": false,
+     "fields": []
+    },
+    "second": {
+     "elems3": 34,
+     "elems2": 28,
+     "paired": 0,
+     "pairFail": 28,
+     "agreement": 1,
+     "unusable": false,
+     "fields": []
+    },
+    "stable": true
+   },
+   "rows": [
+    {
+     "label": "btn",
+     "tier": "strong",
+     "reason": "祖先里有应用自己命名的控件，靠结构路径找回",
+     "ms": 2520.8,
+     "kind": "uia",
+     "hasFingerprint": true,
+     "fields": [
+      "controlType",
+      "localizedControlType",
+      "name",
+      "className",
+      "framework",
+      "clickable",
+      "rect",
+      "processId",
+      "processName",
+      "isEnabled",
+      "isOffscreen",
+      "hasKeyboardFocus",
+      "siblingCount",
+      "rootHwnd",
+      "topHwnd",
+      "covered",
+      "ancestors"
+     ],
+     "name": "Submit order",
+     "title": "",
+     "value": "",
+     "plate": {
+      "url": false,
+      "docs": 2,
+      "ms": 4854,
+      "urlText": ""
+     }
+    },
+    {
+     "label": "edit",
+     "tier": "exact",
+     "reason": "应用自己命名的控件（AutomationId+Framework）",
+     "ms": 243.1,
+     "kind": "uia",
+     "hasFingerprint": true,
+     "fields": [
+      "controlType",
+      "localizedControlType",
+      "automationId",
+      "className",
+      "framework",
+      "clickable",
+      "rect",
+      "processId",
+      "processName",
+      "isEnabled",
+      "isOffscreen",
+      "hasKeyboardFocus",
+      "siblingIndex",
+      "siblingCount",
+      "rootHwnd",
+      "topHwnd",
+      "covered",
+      "ancestors"
+     ],
+     "name": "",
+     "title": "",
+     "value": "",
+     "plate": {
+      "url": false,
+      "docs": 2,
+      "ms": 4251,
+      "urlText": ""
+     }
+    },
+    {
+     "label": "label",
+     "tier": "exact",
+     "reason": "应用自己命名的控件（AutomationId+Framework）",
+     "ms": 238.6,
+     "kind": "uia",
+     "hasFingerprint": true,
+     "fields": [
+      "controlType",
+      "localizedControlType",
+      "automationId",
+      "name",
+      "className",
+      "framework",
+      "clickable",
+      "rect",
+      "processId",
+      "processName",
+      "isEnabled",
+      "isOffscreen",
+      "hasKeyboardFocus",
+      "siblingIndex",
+      "siblingCount",
+      "rootHwnd",
+      "topHwnd",
+      "covered",
+      "ancestors"
+     ],
+     "name": "draft-7 pending",
+     "title": "",
+     "value": "",
+     "plate": {
+      "url": false,
+      "docs": 2,
+      "ms": 3599,
+      "urlText": ""
+     }
+    },
+    {
+     "label": "panel",
+     "tier": "exact",
+     "reason": "应用自己命名的控件（AutomationId+Framework）",
+     "ms": 219,
+     "kind": "uia",
+     "hasFingerprint": true,
+     "fields": [
+      "controlType",
+      "localizedControlType",
+      "automationId",
+      "name",
+      "className",
+      "framework",
+      "clickable",
+      "rect",
+      "processId",
+      "processName",
+      "isEnabled",
+      "isOffscreen",
+      "hasKeyboardFocus",
+      "siblingIndex",
+      "siblingCount",
+      "rootHwnd",
+      "topHwnd",
+      "covered",
+      "ancestors"
+     ],
+     "name": "Delete",
+     "title": "",
+     "value": "",
+     "plate": {
+      "url": false,
+      "docs": 2,
+      "ms": 4199,
+      "urlText": ""
+     }
+    },
+    {
+     "label": "row",
+     "tier": "strong",
+     "reason": "靠结构位置+同级序号，布局大改会失效",
+     "ms": 200.9,
+     "kind": "uia",
+     "hasFingerprint": true,
+     "fields": [
+      "controlType",
+      "localizedControlType",
+      "name",
+      "className",
+      "framework",
+      "clickable",
+      "rect",
+      "nativeWindowHandle",
+      "windowTitle",
+      "processId",
+      "processName",
+      "isEnabled",
+      "isOffscreen",
+      "hasKeyboardFocus",
+      "siblingIndex",
+      "siblingCount",
+      "rootHwnd",
+      "topHwnd",
+      "covered",
+      "ancestors"
+     ],
+     "name": "r24 wpf",
+     "title": "r24 wpf",
+     "value": "",
+     "plate": {
+      "url": false,
+      "docs": 2,
+      "ms": 4164,
+      "urlText": ""
+     }
+    },
+    {
+     "label": "check",
+     "tier": "exact",
+     "reason": "应用自己命名的控件（AutomationId+Framework）",
+     "ms": 200.7,
+     "kind": "uia",
+     "hasFingerprint": true,
+     "fields": [
+      "controlType",
+      "localizedControlType",
+      "automationId",
+      "name",
+      "className",
+      "framework",
+      "clickable",
+      "rect",
+      "processId",
+      "processName",
+      "isEnabled",
+      "isOffscreen",
+      "hasKeyboardFocus",
+      "siblingIndex",
+      "siblingCount",
+      "rootHwnd",
+      "topHwnd",
+      "covered",
+      "ancestors"
+     ],
+     "name": "attach screenshot",
+     "title": "",
+     "value": "",
+     "plate": {
+      "url": false,
+      "docs": 2,
+      "ms": 4553,
+      "urlText": ""
+     }
+    },
+    {
+     "label": "combo",
+     "tier": "exact",
+     "reason": "应用自己命名的控件（AutomationId+Framework）",
+     "ms": 228.7,
+     "kind": "uia",
+     "hasFingerprint": true,
+     "fields": [
+      "controlType",
+      "localizedControlType",
+      "automationId",
+      "className",
+      "framework",
+      "clickable",
+      "rect",
+      "processId",
+      "processName",
+      "isEnabled",
+      "isOffscreen",
+      "hasKeyboardFocus",
+      "siblingIndex",
+      "siblingCount",
+      "rootHwnd",
+      "topHwnd",
+      "covered",
+      "ancestors"
+     ],
+     "name": "",
+     "title": "",
+     "value": "",
+     "plate": {
+      "url": false,
+      "docs": 2,
+      "ms": 5438,
+      "urlText": ""
+     }
+    },
+    {
+     "label": "list",
+     "tier": "strong",
+     "reason": "祖先里有应用自己命名的控件，靠结构路径找回",
+     "ms": 248.5,
+     "kind": "uia",
+     "hasFingerprint": true,
+     "fields": [
+      "controlType",
+      "localizedControlType",
+      "name",
+      "className",
+      "framework",
+      "clickable",
+      "rect",
+      "processId",
+      "processName",
+      "isEnabled",
+      "isOffscreen",
+      "hasKeyboardFocus",
+      "siblingIndex",
+      "siblingCount",
+      "rootHwnd",
+      "topHwnd",
+      "covered",
+      "ancestors"
+     ],
+     "name": "queued: badge-04.png",
+     "title": "",
+     "value": "",
+     "plate": {
+      "url": false,
+      "docs": 0,
+      "ms": 0,
+      "urlText": ""
+     }
+    },
+    {
+     "label": "fileA",
+     "tier": "strong",
+     "reason": "祖先里有应用自己命名的控件，靠结构路径找回",
+     "ms": 237.4,
+     "kind": "uia",
+     "hasFingerprint": true,
+     "fields": [
+      "controlType",
+      "localizedControlType",
+      "name",
+      "className",
+      "framework",
+      "clickable",
+      "rect",
+      "processId",
+      "processName",
+      "isEnabled",
+      "isOffscreen",
+      "hasKeyboardFocus",
+      "siblingCount",
+      "rootHwnd",
+      "topHwnd",
+      "covered",
+      "ancestors"
+     ],
+     "name": "orders-1427.pdf",
+     "title": "",
+     "value": "",
+     "plate": {
+      "url": false,
+      "docs": 2,
+      "ms": 4982,
+      "urlText": ""
+     }
+    },
+    {
+     "label": "dup0",
+     "tier": "strong",
+     "reason": "祖先里有应用自己命名的控件，靠结构路径找回",
+     "ms": 251.5,
+     "kind": "uia",
+     "hasFingerprint": true,
+     "fields": [
+      "controlType",
+      "localizedControlType",
+      "name",
+      "className",
+      "framework",
+      "clickable",
+      "rect",
+      "processId",
+      "processName",
+      "isEnabled",
+      "isOffscreen",
+      "hasKeyboardFocus",
+      "siblingCount",
+      "rootHwnd",
+      "topHwnd",
+      "covered",
+      "ancestors"
+     ],
+     "name": "Delete",
+     "title": "",
+     "value": "",
+     "plate": {
+      "url": false,
+      "docs": 2,
+      "ms": 4031,
+      "urlText": ""
+     }
+    }
+   ]
+  },
+  {
+   "family": "Win32 原生",
+   "own": false,
+   "missing": "E_SKIPPED_BY_R24_ONLY",
+   "sampled": 0,
+   "usable": 0,
+   "drops": {
+    "notOwner": 0,
+    "error": 0,
+    "retried": 0,
+    "recovered": 0,
+    "minRestored": 0
+   },
+   "tiers": {
+    "exact": 0,
+    "strong": 0,
+    "weak": 0,
+    "pixel-only": 0
+   },
+   "msMedian": null,
+   "msMax": null,
+   "urlHit": 0,
+   "docHit": 0,
+   "plateMsMedian": null,
+   "fields": [],
+   "fieldsEmpty": [
+    "controlType",
+    "localizedControlType",
+    "automationId",
+    "name",
+    "className",
+    "framework",
+    "value",
+    "clickable",
+    "rect",
+    "runtimeId",
+    "nativeWindowHandle",
+    "windowTitle",
+    "processId",
+    "processName",
+    "isEnabled",
+    "isOffscreen",
+    "hasKeyboardFocus",
+    "siblingIndex",
+    "siblingCount",
+    "rootHwnd",
+    "topHwnd",
+    "covered",
+    "ancestors"
+   ],
+   "inv": {
+    "first": {
+     "elems3": 13,
+     "elems2": 13,
+     "paired": 13,
+     "pairFail": 0,
+     "agreement": 0.933,
+     "unusable": false,
+     "fields": [
+      {
+       "field": "automationId",
+       "r2": 1,
+       "r3": 1
+      },
+      {
+       "field": "className",
+       "r2": 1,
+       "r3": 1
+      },
+      {
+       "field": "frameworkId",
+       "r2": 1,
+       "r3": 1
+      },
+      {
+       "field": "controlType",
+       "r2": 1,
+       "r3": 1
+      },
+      {
+       "field": "localizedControlType",
+       "r2": 1,
+       "r3": 1
+      },
+      {
+       "field": "nativeWindowHandle",
+       "r2": 1,
+       "r3": 1
+      },
+      {
+       "field": "processId",
+       "r2": 1,
+       "r3": 1
+      },
+      {
+       "field": "runtimeId",
+       "r2": 1,
+       "r3": 1
+      },
+      {
+       "field": "isEnabled",
+       "r2": 0.923,
+       "r3": 0.923
+      },
+      {
+       "field": "name",
+       "r2": 0.846,
+       "r3": 0.846
+      },
+      {
+       "field": "helpText",
+       "r2": 0,
+       "r3": 0
+      },
+      {
+       "field": "itemStatus",
+       "r2": 0,
+       "r3": 0
+      },
+      {
+       "field": "itemType",
+       "r2": 0,
+       "r3": 0
+      },
+      {
+       "field": "acceleratorKey",
+       "r2": 0,
+       "r3": 0
+      },
+      {
+       "field": "isOffscreen",
+       "r2": 0,
+       "r3": 0
+      }
+     ]
+    },
+    "stable": true
+   },
+   "rows": []
+  },
+  {
+   "family": "Chromium 网页",
+   "own": false,
+   "missing": "E_SKIPPED_BY_R24_ONLY",
+   "sampled": 0,
+   "usable": 0,
+   "drops": {
+    "notOwner": 0,
+    "error": 0,
+    "retried": 0,
+    "recovered": 0,
+    "minRestored": 0
+   },
+   "tiers": {
+    "exact": 0,
+    "strong": 0,
+    "weak": 0,
+    "pixel-only": 0
+   },
+   "msMedian": null,
+   "msMax": null,
+   "urlHit": 0,
+   "docHit": 0,
+   "plateMsMedian": null,
+   "fields": [],
+   "fieldsEmpty": [
+    "controlType",
+    "localizedControlType",
+    "automationId",
+    "name",
+    "className",
+    "framework",
+    "value",
+    "clickable",
+    "rect",
+    "runtimeId",
+    "nativeWindowHandle",
+    "windowTitle",
+    "processId",
+    "processName",
+    "isEnabled",
+    "isOffscreen",
+    "hasKeyboardFocus",
+    "siblingIndex",
+    "siblingCount",
+    "rootHwnd",
+    "topHwnd",
+    "covered",
+    "ancestors"
+   ],
+   "inv": {
+    "first": {
+     "elems3": 40,
+     "elems2": 46,
+     "paired": 40,
+     "pairFail": 0,
+     "agreement": 1,
+     "unusable": false,
+     "fields": [
+      {
+       "field": "className",
+       "r2": 1,
+       "r3": 1
+      },
+      {
+       "field": "frameworkId",
+       "r2": 1,
+       "r3": 1
+      },
+      {
+       "field": "controlType",
+       "r2": 1,
+       "r3": 1
+      },
+      {
+       "field": "localizedControlType",
+       "r2": 1,
+       "r3": 1
+      },
+      {
+       "field": "processId",
+       "r2": 1,
+       "r3": 1
+      },
+      {
+       "field": "runtimeId",
+       "r2": 1,
+       "r3": 1
+      },
+      {
+       "field": "isEnabled",
+       "r2": 0.975,
+       "r3": 0.975
+      },
+      {
+       "field": "name",
+       "r2": 0.475,
+       "r3": 0.475
+      },
+      {
+       "field": "automationId",
+       "r2": 0.4,
+       "r3": 0.4
+      },
+      {
+       "field": "acceleratorKey",
+       "r2": 0.05,
+       "r3": 0.05
+      },
+      {
+       "field": "helpText",
+       "r2": 0.025,
+       "r3": 0.025
+      },
+      {
+       "field": "nativeWindowHandle",
+       "r2": 0.025,
+       "r3": 0.025
+      },
+      {
+       "field": "itemStatus",
+       "r2": 0,
+       "r3": 0
+      },
+      {
+       "field": "itemType",
+       "r2": 0,
+       "r3": 0
+      },
+      {
+       "field": "isOffscreen",
+       "r2": 0,
+       "r3": 0
+      }
+     ]
+    },
+    "second": {
+     "elems3": 40,
+     "elems2": 46,
+     "paired": 40,
+     "pairFail": 0,
+     "agreement": 1,
+     "unusable": false,
+     "fields": [
+      {
+       "field": "className",
+       "r2": 1,
+       "r3": 1
+      },
+      {
+       "field": "frameworkId",
+       "r2": 1,
+       "r3": 1
+      },
+      {
+       "field": "controlType",
+       "r2": 1,
+       "r3": 1
+      },
+      {
+       "field": "localizedControlType",
+       "r2": 1,
+       "r3": 1
+      },
+      {
+       "field": "processId",
+       "r2": 1,
+       "r3": 1
+      },
+      {
+       "field": "runtimeId",
+       "r2": 1,
+       "r3": 1
+      },
+      {
+       "field": "isEnabled",
+       "r2": 0.975,
+       "r3": 0.975
+      },
+      {
+       "field": "name",
+       "r2": 0.475,
+       "r3": 0.475
+      },
+      {
+       "field": "automationId",
+       "r2": 0.4,
+       "r3": 0.4
+      },
+      {
+       "field": "acceleratorKey",
+       "r2": 0.05,
+       "r3": 0.05
+      },
+      {
+       "field": "helpText",
+       "r2": 0.025,
+       "r3": 0.025
+      },
+      {
+       "field": "nativeWindowHandle",
+       "r2": 0.025,
+       "r3": 0.025
+      },
+      {
+       "field": "itemStatus",
+       "r2": 0,
+       "r3": 0
+      },
+      {
+       "field": "itemType",
+       "r2": 0,
+       "r3": 0
+      },
+      {
+       "field": "isOffscreen",
+       "r2": 0,
+       "r3": 0
+      }
+     ]
+    },
+    "stable": true
+   },
+   "rows": []
+  },
+  {
+   "family": "Electron(Capy·不抬)",
+   "own": false,
+   "missing": "E_SKIPPED_BY_R24_ONLY",
+   "sampled": 0,
+   "usable": 0,
+   "drops": {
+    "notOwner": 0,
+    "error": 0,
+    "retried": 0,
+    "recovered": 0,
+    "minRestored": 0
+   },
+   "tiers": {
+    "exact": 0,
+    "strong": 0,
+    "weak": 0,
+    "pixel-only": 0
+   },
+   "msMedian": null,
+   "msMax": null,
+   "urlHit": 0,
+   "docHit": 0,
+   "plateMsMedian": null,
+   "fields": [],
+   "fieldsEmpty": [
+    "controlType",
+    "localizedControlType",
+    "automationId",
+    "name",
+    "className",
+    "framework",
+    "value",
+    "clickable",
+    "rect",
+    "runtimeId",
+    "nativeWindowHandle",
+    "windowTitle",
+    "processId",
+    "processName",
+    "isEnabled",
+    "isOffscreen",
+    "hasKeyboardFocus",
+    "siblingIndex",
+    "siblingCount",
+    "rootHwnd",
+    "topHwnd",
+    "covered",
+    "ancestors"
+   ],
+   "inv": {
+    "first": {
+     "elems3": 40,
+     "elems2": 315,
+     "paired": 40,
+     "pairFail": 0,
+     "agreement": 1,
+     "unusable": false,
+     "fields": [
+      {
+       "field": "frameworkId",
+       "r2": 1,
+       "r3": 1
+      },
+      {
+       "field": "controlType",
+       "r2": 1,
+       "r3": 1
+      },
+      {
+       "field": "localizedControlType",
+       "r2": 1,
+       "r3": 1
+      },
+      {
+       "field": "processId",
+       "r2": 1,
+       "r3": 1
+      },
+      {
+       "field": "runtimeId",
+       "r2": 1,
+       "r3": 1
+      },
+      {
+       "field": "className",
+       "r2": 0.95,
+       "r3": 0.95
+      },
+      {
+       "field": "isEnabled",
+       "r2": 0.95,
+       "r3": 0.95
+      },
+      {
+       "field": "name",
+       "r2": 0.65,
+       "r3": 0.65
+      },
+      {
+       "field": "automationId",
+       "r2": 0.35,
+       "r3": 0.35
+      },
+      {
+       "field": "isOffscreen",
+       "r2": 0.05,
+       "r3": 0.05
+      },
+      {
+       "field": "nativeWindowHandle",
+       "r2": 0.025,
+       "r3": 0.025
+      },
+      {
+       "field": "helpText",
+       "r2": 0,
+       "r3": 0
+      },
+      {
+       "field": "itemStatus",
+       "r2": 0,
+       "r3": 0
+      },
+      {
+       "field": "itemType",
+       "r2": 0,
+       "r3": 0
+      },
+      {
+       "field": "acceleratorKey",
+       "r2": 0,
+       "r3": 0
+      }
+     ]
+    },
+    "second": {
+     "elems3": 40,
+     "elems2": 315,
+     "paired": 40,
+     "pairFail": 0,
+     "agreement": 1,
+     "unusable": false,
+     "fields": [
+      {
+       "field": "frameworkId",
+       "r2": 1,
+       "r3": 1
+      },
+      {
+       "field": "controlType",
+       "r2": 1,
+       "r3": 1
+      },
+      {
+       "field": "localizedControlType",
+       "r2": 1,
+       "r3": 1
+      },
+      {
+       "field": "processId",
+       "r2": 1,
+       "r3": 1
+      },
+      {
+       "field": "runtimeId",
+       "r2": 1,
+       "r3": 1
+      },
+      {
+       "field": "className",
+       "r2": 0.95,
+       "r3": 0.95
+      },
+      {
+       "field": "isEnabled",
+       "r2": 0.95,
+       "r3": 0.95
+      },
+      {
+       "field": "name",
+       "r2": 0.65,
+       "r3": 0.65
+      },
+      {
+       "field": "automationId",
+       "r2": 0.35,
+       "r3": 0.35
+      },
+      {
+       "field": "isOffscreen",
+       "r2": 0.05,
+       "r3": 0.05
+      },
+      {
+       "field": "nativeWindowHandle",
+       "r2": 0.025,
+       "r3": 0.025
+      },
+      {
+       "field": "helpText",
+       "r2": 0,
+       "r3": 0
+      },
+      {
+       "field": "itemStatus",
+       "r2": 0,
+       "r3": 0
+      },
+      {
+       "field": "itemType",
+       "r2": 0,
+       "r3": 0
+      },
+      {
+       "field": "acceleratorKey",
+       "r2": 0,
+       "r3": 0
+      }
+     ]
+    },
+    "stable": true
+   },
+   "rows": []
+  }
+ ]
+}

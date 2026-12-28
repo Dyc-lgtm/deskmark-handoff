@@ -1,0 +1,238 @@
+﻿{
+    "summary":  {
+                    "points":  1,
+                    "measured":  1,
+                    "rounds":  1,
+                    "apis":  "both",
+                    "clsid":  "e22ad333-b25f-460c-83d0-0581107395c9",
+                    "agreement":  {
+                                      "compared":  15,
+                                      "same":  15,
+                                      "rate":  1
+                                  },
+                    "unusable":  false,
+                    "singleApi":  false,
+                    "walk":  {
+                                 "cap":  40,
+                                 "scope":  4,
+                                 "rows":  1,
+                                 "paired":  40,
+                                 "pairFail":  0,
+                                 "elems3":  40,
+                                 "elems2":  46,
+                                 "perElem3":  7.95,
+                                 "perElem2":  7.95,
+                                 "fill":  {
+                                              "name":  {
+                                                           "uia3":  19,
+                                                           "uia2":  19,
+                                                           "r3":  0.475,
+                                                           "r2":  0.475
+                                                       },
+                                              "automationId":  {
+                                                                   "uia3":  16,
+                                                                   "uia2":  16,
+                                                                   "r3":  0.4,
+                                                                   "r2":  0.4
+                                                               },
+                                              "className":  {
+                                                                "uia3":  40,
+                                                                "uia2":  40,
+                                                                "r3":  1,
+                                                                "r2":  1
+                                                            },
+                                              "frameworkId":  {
+                                                                  "uia3":  40,
+                                                                  "uia2":  40,
+                                                                  "r3":  1,
+                                                                  "r2":  1
+                                                              },
+                                              "controlType":  {
+                                                                  "uia3":  40,
+                                                                  "uia2":  40,
+                                                                  "r3":  1,
+                                                                  "r2":  1
+                                                              },
+                                              "helpText":  {
+                                                               "uia3":  1,
+                                                               "uia2":  1,
+                                                               "r3":  0.025,
+                                                               "r2":  0.025
+                                                           },
+                                              "itemStatus":  {
+                                                                 "uia3":  0,
+                                                                 "uia2":  0,
+                                                                 "r3":  0,
+                                                                 "r2":  0
+                                                             },
+                                              "itemType":  {
+                                                               "uia3":  0,
+                                                               "uia2":  0,
+                                                               "r3":  0,
+                                                               "r2":  0
+                                                           },
+                                              "localizedControlType":  {
+                                                                           "uia3":  40,
+                                                                           "uia2":  40,
+                                                                           "r3":  1,
+                                                                           "r2":  1
+                                                                       },
+                                              "acceleratorKey":  {
+                                                                     "uia3":  2,
+                                                                     "uia2":  2,
+                                                                     "r3":  0.05,
+                                                                     "r2":  0.05
+                                                                 },
+                                              "isEnabled":  {
+                                                                "uia3":  39,
+                                                                "uia2":  39,
+                                                                "r3":  0.975,
+                                                                "r2":  0.975
+                                                            },
+                                              "isOffscreen":  {
+                                                                  "uia3":  0,
+                                                                  "uia2":  0,
+                                                                  "r3":  0,
+                                                                  "r2":  0
+                                                              },
+                                              "nativeWindowHandle":  {
+                                                                         "uia3":  1,
+                                                                         "uia2":  1,
+                                                                         "r3":  0.025,
+                                                                         "r2":  0.025
+                                                                     },
+                                              "processId":  {
+                                                                "uia3":  40,
+                                                                "uia2":  40,
+                                                                "r3":  1,
+                                                                "r2":  1
+                                                            },
+                                              "runtimeId":  {
+                                                                "uia3":  40,
+                                                                "uia2":  40,
+                                                                "r3":  1,
+                                                                "r2":  1
+                                                            }
+                                          }
+                             },
+                    "validAttrs":  {
+                                       "uia3_per_point":  9,
+                                       "uia2_per_point":  9
+                                   },
+                    "modeCounts":  {
+                                       "point":  0,
+                                       "handle":  1
+                                   },
+                    "entryMs":  {
+                                    "uia3_first_median":  58.89,
+                                    "uia2_first_median":  237.39,
+                                    "uia3_all_median":  58.89,
+                                    "uia2_all_median":  237.39
+                                },
+                    "subtree":  {
+                                    "scope":  0,
+                                    "rows":  0,
+                                    "uia2_err":  0,
+                                    "uia3_more":  0,
+                                    "uia2_more":  0,
+                                    "differ":  0
+                                },
+                    "propIds":  {
+                                    "name":  30005,
+                                    "automationId":  30011,
+                                    "className":  30012,
+                                    "frameworkId":  30024,
+                                    "controlType":  30003,
+                                    "helpText":  30013,
+                                    "itemStatus":  30026,
+                                    "itemType":  30021,
+                                    "localizedControlType":  30004,
+                                    "acceleratorKey":  30006,
+                                    "isEnabled":  30010,
+                                    "isOffscreen":  30022,
+                                    "nativeWindowHandle":  30020,
+                                    "processId":  30002
+                                }
+                },
+    "rows":  [
+                 {
+                     "label":  "walk",
+                     "family":  "Chromium 网页",
+                     "mode":  "handle",
+                     "x":  0,
+                     "y":  0,
+                     "hwnd":  "594354",
+                     "valid3":  9,
+                     "valid2":  9,
+                     "ms3_first":  58.89,
+                     "ms2_first":  237.39,
+                     "ms3":  [
+                                 58.89
+                             ],
+                     "ms2":  [
+                                 237.39
+                             ],
+                     "walk":  {
+                                  "uia3":  40,
+                                  "uia2":  46,
+                                  "paired":  40,
+                                  "pairFail":  0,
+                                  "valid3":  318,
+                                  "valid2":  318,
+                                  "per3":  7.95,
+                                  "per2":  7.95
+                              },
+                     "uia3":  {
+                                  "name":  "DeskMarkR24-my6xkgrh - 用户配置 1 - Microsoft​ Edge",
+                                  "automationId":  "",
+                                  "className":  "Chrome_WidgetWin_1",
+                                  "frameworkId":  "Win32",
+                                  "controlType":  "50032",
+                                  "helpText":  "",
+                                  "itemStatus":  "",
+                                  "itemType":  "",
+                                  "localizedControlType":  "window",
+                                  "acceleratorKey":  "",
+                                  "isEnabled":  "True",
+                                  "isOffscreen":  "False",
+                                  "nativeWindowHandle":  "594354",
+                                  "processId":  "41600",
+                                  "runtimeId":  "42.594354"
+                              },
+                     "uia2":  {
+                                  "name":  "DeskMarkR24-my6xkgrh - 用户配置 1 - Microsoft​ Edge",
+                                  "automationId":  "",
+                                  "className":  "Chrome_WidgetWin_1",
+                                  "frameworkId":  "Win32",
+                                  "controlType":  "50032",
+                                  "helpText":  "",
+                                  "itemStatus":  "",
+                                  "itemType":  "",
+                                  "localizedControlType":  "window",
+                                  "acceleratorKey":  "",
+                                  "isEnabled":  "True",
+                                  "isOffscreen":  "False",
+                                  "nativeWindowHandle":  "594354",
+                                  "processId":  "41600",
+                                  "runtimeId":  "42.594354"
+                              },
+                     "agree":  {
+                                   "name":  true,
+                                   "automationId":  true,
+                                   "className":  true,
+                                   "frameworkId":  true,
+                                   "controlType":  true,
+                                   "helpText":  true,
+                                   "itemStatus":  true,
+                                   "itemType":  true,
+                                   "localizedControlType":  true,
+                                   "acceleratorKey":  true,
+                                   "isEnabled":  true,
+                                   "isOffscreen":  true,
+                                   "nativeWindowHandle":  true,
+                                   "processId":  true,
+                                   "runtimeId":  true
+                               }
+                 }
+             ]
+}

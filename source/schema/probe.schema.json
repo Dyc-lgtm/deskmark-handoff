@@ -1,0 +1,78 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "deskmark.probe/2",
+  "title": "UIA 探针原始输出（取证用，不是对外契约）",
+  "description": "picker/uia-probe.ps1 的一次取点结果。必须被 picker/pick.cjs 实际校验（DM-004）。字段缺失不等于失败，探针只保证 required 列。v2 加了同级序号（找回同排长得一样的控件）与窗口层字段：rootHwnd＝元素自己所属的顶层窗口，topHwnd＝这个像素上系统会把点击交给谁，covered＝没传 -ExpectRoot 时两者不一致（UIA 与 Win32 打架），传了时＝「卷宗里那个窗口还活着、这块像素本归它、但压在上面的是别人」。判不了就整个字段缺席，绝不写 covered=false 冒充没被挡；expectAlive=false 是「窗口没了」，和遮挡是两回事（F-003）。",
+  "type": "object",
+  "required": ["probe", "point", "processId", "controlType"],
+  "properties": {
+    "probe": { "const": "deskmark.probe/2" },
+    "point": {
+      "type": "object",
+      "required": ["x", "y"],
+      "properties": { "x": { "type": "integer" }, "y": { "type": "integer" } }
+    },
+    "monitor": { "type": "string" },
+    "scale": { "type": "number" },
+    "controlType": { "type": "string" },
+    "localizedControlType": { "type": "string" },
+    "automationId": { "type": "string" },
+    "name": { "type": "string" },
+    "className": { "type": "string" },
+    "framework": { "type": "string" },
+    "value": { "type": "string" },
+    "clickable": { "type": "boolean" },
+    "rect": {
+      "type": "object",
+      "required": ["x", "y", "w", "h"],
+      "properties": {
+        "x": { "type": "integer" },
+        "y": { "type": "integer" },
+        "w": { "type": "integer" },
+        "h": { "type": "integer" }
+      }
+    },
+    "runtimeId": { "type": "string" },
+    "nativeWindowHandle": { "type": "string" },
+    "windowTitle": { "type": "string" },
+    "processId": { "type": "integer" },
+    "processName": { "type": "string" },
+    "isEnabled": { "type": "boolean" },
+    "isOffscreen": { "type": "boolean" },
+    "hasKeyboardFocus": { "type": "boolean" },
+    "siblingIndex": { "type": "integer", "minimum": 0, "maximum": 100000 },
+    "siblingCount": { "type": "integer", "minimum": 1, "maximum": 100000 },
+    "topHwnd": { "type": "string", "maxLength": 40 },
+    "rootHwnd": { "type": "string", "maxLength": 40 },
+    "expectRoot": { "type": "string", "maxLength": 40 },
+    "expectAlive": { "type": "boolean" },
+    "expectRect": {
+      "type": "object",
+      "required": ["x", "y", "w", "h"],
+      "properties": {
+        "x": { "type": "integer" },
+        "y": { "type": "integer" },
+        "w": { "type": "integer" },
+        "h": { "type": "integer" }
+      }
+    },
+    "topProcessId": { "type": "integer", "minimum": 0, "maximum": 2147483647 },
+    "topProcessName": { "type": "string", "maxLength": 120 },
+    "topWindowClass": { "type": "string", "maxLength": 120 },
+    "covered": { "type": "boolean" },
+    "ancestors": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "controlType": { "type": "string" },
+          "automationId": { "type": "string" },
+          "name": { "type": "string" },
+          "className": { "type": "string" },
+          "nativeWindowHandle": { "type": "string", "maxLength": 40 },
+          "siblingIndex": { "type": "integer", "minimum": 0, "maximum": 100000 }
+        }
+      }
+    }
+  }
+}

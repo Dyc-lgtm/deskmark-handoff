@@ -1,0 +1,80 @@
+=== 自建靶窗 ===
+  winforms 像素预检 3/3 格归我
+  wpf 像素预检 3/3 格归我
+=== Win32 原生（charmap）===
+  win32 像素预检 2/3 格归我（占着的是 powershell/pid 27292）
+  格点丢弃：不归属 1，探针报错 0（含补采一轮后仍剩），热读中位 336ms
+=== Edge（独立临时 profile）===
+  chromium 像素预检 2/3 格归我（占着的是 powershell/pid 23460）
+  格点丢弃：不归属 2，探针报错 0（含补采一轮后仍剩），热读中位 235ms
+=== Electron（两臂：自起 VS Code＝我起的窗，可抬顶；本机常驻 Capy＝只借它此刻自然在最顶的像素，绝不抬它）===
+  capy hwnd=19072660 pid=19808 rect=-9,-9 2578x1458
+  electron 像素预检 0/3 格归我（占着的是 Qoder/pid 32332）
+  electron 像素预检 1/3 格归我（占着的是 powershell/pid 23460）
+  格点丢弃：不归属 2，探针报错 0（含补采一轮后仍剩），热读中位 238ms
+
+=== 逐点采样 ===
+  WinForms      采 8 归属丢 0 报错 0 可用 8 | exact=0 strong=8 weak=0 pixel-only=0 | 中位 134.5ms | 门牌 url 0 docs 8
+  WPF           采 10 归属丢 0 报错 0 可用 10 | exact=5 strong=5 weak=0 pixel-only=0 | 中位 173ms | 门牌 url 0 docs 10
+  Win32 原生      采 9 归属丢 0 报错 0 可用 9 | exact=9 strong=0 weak=0 pixel-only=0 | 中位 181.1ms | 门牌 url 0 docs 0
+  格点丢弃：不归属 2，探针报错 0（含补采一轮后仍剩），热读中位 368ms
+  Chromium 网页   采 8 归属丢 4 报错 0 可用 6 | exact=6 strong=0 weak=0 pixel-only=0 | 中位 143.5ms | 门牌 url 0 docs 6 | 丢的现场：pid=23460/powershell rootHwnd=4524454≠2036298 窗态=vis top=1 rect=750,125x1125x750 covers
+  Electron(Capy·不抬)采 0 归属丢 0 报错 0 可用 0 | exact=0 strong=0 weak=0 pixel-only=0 | 中位 nullms | 门牌 url 0 docs 0
+  格点丢弃：不归属 1，探针报错 0（含补采一轮后仍剩），热读中位 496ms
+  Electron(VS Code 自起)采 9 归属丢 5 报错 0 可用 7 | exact=0 strong=7 weak=0 pixel-only=0 | 中位 171.6ms | 门牌 url 0 docs 0 | 丢的现场：pid=23460/powershell rootHwnd=4524454≠1642334 窗态=vis top=1 rect=371,158x1823x1142 covers
+
+=== 4×4 族×档位矩阵（占比，分母＝该族可用样本）===
+  族                      exact      strong        weak  pixel-only   样本  url%  docs%
+  WinForms                  0%        100%          0%          0%     8     0%   100%
+  WPF                      50%         50%          0%          0%    10     0%   100%
+  Win32 原生                100%          0%          0%          0%     9     0%     0%
+  Chromium 网页             100%          0%          0%          0%     6     0%   100%
+  Electron(Capy·不抬)         没测到         没测到         没测到         没测到     0    没测到    没测到
+  Electron(VS Code 自起)          0%        100%          0%          0%     7     0%     0%
+  ⚠ 这些族一条可用样本都没有（＝量腿坏了或目标起不来，不是命中率为 0）：Electron(Capy·不抬)
+
+=== 每族真实可用字段清单（像素路＝探针 vocabulary）===
+  WinForms（8/8 可用）
+    有值：controlType localizedControlType automationId name(7) className framework clickable rect nativeWindowHandle windowTitle(7) processId processName isEnabled isOffscreen hasKeyboardFocus siblingIndex(6) siblingCount rootHwnd topHwnd covered ancestors
+    恒空：value runtimeId
+  WPF（10/10 可用）
+    有值：controlType localizedControlType automationId(5) name(8) className framework clickable rect nativeWindowHandle(1) windowTitle(1) processId processName isEnabled isOffscreen hasKeyboardFocus siblingIndex(7) siblingCount rootHwnd topHwnd covered ancestors
+    恒空：value runtimeId
+  Win32 原生（9/9 可用）
+    有值：controlType localizedControlType automationId name className framework clickable rect nativeWindowHandle windowTitle processId processName isEnabled isOffscreen hasKeyboardFocus siblingCount rootHwnd topHwnd covered ancestors
+    恒空：value runtimeId siblingIndex
+  Chromium 网页（6/8 可用）
+    有值：controlType localizedControlType automationId name framework value clickable rect processId processName isEnabled isOffscreen hasKeyboardFocus siblingIndex siblingCount topHwnd covered ancestors
+    恒空：className runtimeId nativeWindowHandle windowTitle rootHwnd
+  Electron(Capy·不抬)（0/0 可用，E_PIXEL_CONTESTED@Qoder）
+    有值：无
+    恒空：controlType localizedControlType automationId name className framework value clickable rect runtimeId nativeWindowHandle windowTitle processId processName isEnabled isOffscreen hasKeyboardFocus siblingIndex siblingCount rootHwnd topHwnd covered ancestors
+  Electron(VS Code 自起)（7/9 可用）
+    有值：controlType localizedControlType name(2) className framework clickable rect processId processName isEnabled isOffscreen hasKeyboardFocus siblingIndex(6) siblingCount topHwnd covered ancestors
+    恒空：automationId value runtimeId nativeWindowHandle windowTitle rootHwnd
+
+=== 每族 UIA 身份字段普查（句柄路 FindAll 真子孙，不靠像素）===
+  WinForms 元素 UIA3=10 UIA2=10 配对=10 一致率=1
+    有值(率)：automationId@100% className@100% frameworkId@100% controlType@100% localizedControlType@100% isEnabled@100% nativeWindowHandle@100% processId@100% runtimeId@100% name@80%
+    恒空：helpText itemStatus itemType acceleratorKey isOffscreen
+    UIA3 vs UIA2 不等的字段：无（逐字段完全相同）
+  WPF：没测到（配对 0，元素 UIA3=34 UIA2=28；同参数复扫第二遍 UIA3=34 UIA2=28 配对 0）
+    二次复扫元素数一致（＝稳定量，不是树在动）
+  Win32 原生 元素 UIA3=13 UIA2=13 配对=13 一致率=0.933
+    有值(率)：automationId@100% className@100% frameworkId@100% controlType@100% localizedControlType@100% nativeWindowHandle@100% processId@100% runtimeId@100% isEnabled@92% name@85%
+    恒空：helpText itemStatus itemType acceleratorKey isOffscreen
+    UIA3 vs UIA2 不等的字段：无（逐字段完全相同）
+  Chromium 网页 元素 UIA3=40 UIA2=67 配对=40 一致率=1
+    有值(率)：frameworkId@100% controlType@100% localizedControlType@100% processId@100% runtimeId@100% isEnabled@98% className@78% name@60% automationId@53% helpText@3% acceleratorKey@3% nativeWindowHandle@3%
+    恒空：itemStatus itemType isOffscreen
+    UIA3 vs UIA2 不等的字段：无（逐字段完全相同）
+  Electron(Capy·不抬) 元素 UIA3=40 UIA2=253 配对=40 一致率=1
+    有值(率)：frameworkId@100% controlType@100% localizedControlType@100% processId@100% runtimeId@100% className@95% isEnabled@95% name@65% automationId@35% isOffscreen@5% nativeWindowHandle@3%
+    恒空：helpText itemStatus itemType acceleratorKey
+    UIA3 vs UIA2 不等的字段：无（逐字段完全相同）
+  Electron(VS Code 自起) 元素 UIA3=40 UIA2=297 配对=40 一致率=1
+    有值(率)：frameworkId@100% controlType@100% localizedControlType@100% processId@100% runtimeId@100% className@98% isEnabled@93% name@53% acceleratorKey@20% automationId@3% nativeWindowHandle@3%
+    恒空：helpText itemStatus itemType isOffscreen
+    UIA3 vs UIA2 不等的字段：无（逐字段完全相同）
+  明细：D:\DeskMark\var\out\r24\result.json
+  边界：探针本身只读 UIA 字段，"可用字段"说的是现役 UIA2 层；UIA3 层的差在 R2-1；外来族未记原文（隐私闸），字段有无值仍可比；Capy 那条只借它自然在最顶的像素，抬顶会动用户的程序所以禁掉了。

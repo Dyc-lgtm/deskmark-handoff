@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "deskmark.capture/1",
+  "title": "截图探针一次装袋的输出（取证用，不是对外契约）",
+  "description": "picker/capture.ps1 的一次运行结果：每张图一条记录，抓不到也要留一条带 reason 的失败记录（ADR-0004：缺什么必须写在明处）。必须被 picker/capture.cjs 实际校验（DM-004）。",
+  "type": "object",
+  "required": ["capture", "images"],
+  "properties": {
+    "capture": { "const": "deskmark.capture/1" },
+    "tookMs": { "type": "integer", "minimum": 0, "maximum": 600000 },
+    "scale": { "type": "number", "minimum": 0.25, "maximum": 8 },
+    "monitor": { "type": "string", "maxLength": 60 },
+    "virtual": {
+      "type": "object",
+      "required": ["x", "y", "w", "h"],
+      "properties": {
+        "x": { "type": "integer" },
+        "y": { "type": "integer" },
+        "w": { "type": "integer", "minimum": 0 },
+        "h": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "images": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 8,
+      "items": {
+        "type": "object",
+        "required": ["kind", "file"],
+        "properties": {
+          "kind": { "enum": ["target", "context", "window", "screen"] },
+          "file": { "type": "string", "minLength": 1, "maxLength": 60 },
+          "w": { "type": "integer", "minimum": 0, "maximum": 30000 },
+          "h": { "type": "integer", "minimum": 0, "maximum": 30000 },
+          "bytes": { "type": "integer", "minimum": 0, "maximum": 200000000 },
+          "marked": { "type": "boolean" },
+          "allBlack": { "type": "boolean" },
+          "failed": { "type": "boolean" },
+          "reason": { "type": "string", "maxLength": 300 },
+          "monitor": { "type": "string", "maxLength": 60 },
+          "scale": { "type": "number", "minimum": 0.25, "maximum": 8 }
+        }
+      }
+    }
+  }
+}
