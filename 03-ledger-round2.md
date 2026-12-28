@@ -196,6 +196,27 @@ run17 的 UIA 身份普查里 WPF 报 `UIA3=34／UIA2=28／配对 0`，同参数
 - walk 腿的字段名走 UIA 属性表，探针那套 vocabulary（`clickable`、`siblingIndex`、`covered`）不在同一张表里，两套清单分开印、不合并、不冒充（见 R2-4 输出）。
 - Chromium 的 40/46 是我 `-Walk 40` 的额度，不是两边真实差异；要更大额度改一个参数就行。
 
+### 1.5.6 第二轮出包与发布（2026-12-28 17:0x）
+
+- 出包器 `node var/out/mkr2.cjs`（复用第一轮 `mkhandoff.cjs` 的脱敏链，加了"浏览器隔离 profile 一件都不带"和
+  "`<repo>/var/out` → `<实验输出>`"两条）。暂存 `var/out/r2-stage/`，整包 `var/out/deskmark-r2-2026-12-28.zip`。
+- **脱敏门实测**：`var/ 目录混入 0 / 浏览器 profile 混入 0 / 账号名 0 / 密钥特征 0 / 盘符绝对路径 0`，
+  `var/ 正文引用 81` 属软命中（`core/store.cjs` 的数据根常量与契约文档里的目录名，不是包内路径）。读数落 `var/out/r2-scan.json`。
+- **`01` 差点贴错脸**：第一版把 Gemini 的题面指向 `docs/research/gemini-t5b/回复-dmk.reply-1-gate-20261228-t5b.md`——
+  那份是**我方上一轮的发出件**（`dmk.reply/1`）。真题面在 `var/out/r2-prompt.md`（开头"第二轮对照实验／假设理论专家：Gemini"，
+  含 R2-1…R2-6 与它自己的判据）。已换成后者并逐行核过六条都在；教训：**外发件的"谁说的"必须按文件开头那行署名现读，不能按目录名猜**。
+- 包内：正文 3 张（01 题面 2,807 tok / 02 回复 10,864 tok / 03 台账 14,263 tok）+ 读我/清单/脱敏 + `R2-ALL-IN-ONE.md`
+  单文件版（44.8KB）+ `source/` 167 个脱敏源码 + `evidence/` 15 份读数件（`evidence/00-index.md` 逐份写了对应哪条假说、看哪个字段）。
+  **不带**：`var/out/r22/edge-*`、`code-*`、`r24/edge-profile-*`（浏览器自己写的缓存里有真实用户数据）、实验页 html/PDF。
+- 发布：`https://github.com/Dyc-lgtm/deskmark-handoff` 分支 `external/r2-2026-12-28`（提交 `6e1a7dd`，两笔）。
+  单文件裸链 `https://raw.githubusercontent.com/Dyc-lgtm/deskmark-handoff/external/r2-2026-12-28/R2-ALL-IN-ONE.md`；
+  远端回读已验（01=200 且首行是 Gemini 署名、旧误标件 404、zip 完整 708,738 字节、evidence 索引 200）。
+  临时仓在 `var/out/r2-push/`（`git init` 出来的独立小仓，**没给 <repo> 配 remote**，真仓库历史与身份不出门），
+  提交身份用 `DeskMark Agent <deskmark-agent@users.noreply.github.com>`。
+- **仓库侧仍未提交**：本轮所有改动（`tests/live-harness.cjs` 的收窗机制、三个 fixture 的父死自关、
+  `tests/live-teardown.cjs`、两份对拍件、README/OQ 更正）都停在 `feat/selfcontained-packet` 的工作树里等团长拍板；
+  闸门快检 `RESULT: PASS fail=0 warn=5`。
+
 ## 2. R2-2 · Chromium/Electron 懒激活：**机制不成立**（他描述的"空壳阶段"在这台机器上不存在）
 
 ### 2.1 判据（照抄）
