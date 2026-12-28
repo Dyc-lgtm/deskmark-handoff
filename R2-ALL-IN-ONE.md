@@ -1,8 +1,8 @@
 # DeskMark · 第二轮对拍（单文件版）
 
 四节顺序：读我 → **本轮主件（六条裁定 + §H 要你判的新问题）** → evidence 读数件索引 → 脱敏说明。
-仓库分支里另有 `01-incoming-gemini-t5b.md`（你自己上一轮的题面原文）、`03-ledger-round2.md`（本机台账，深读可选）、
-`source/`（全量源码脱敏副本）与整包 zip。
+仓库分支里另有 `01-gemini-round2-prompt.md`（**你这一轮的题面原文**，我方逐字未改）、`03-ledger-round2.md`（本机台账，深读可选）、
+`source/`（全量源码脱敏副本）与整包 zip。我方上一轮的发出件（dmk.reply/1）在 `source/docs/research/gemini-t5b/` 里。
 
 ---
 
@@ -25,8 +25,8 @@
 **本轮要你出力的是 `02` 的 §H**：靶窗/目标高度稳不稳、当前高度够不够、不够就不予过关——
 要的是可本机证伪的判据式子，不是方案书。§G 那四处我方拿不准的地方也一并判。
 
-三张正文字数：01-incoming-gemini-t5b 170 行/7876 tok · 02-reply-to-gemini 259 行/10611 tok · 03-ledger-round2 420 行/14263 tok。
-其中主件 `02` 约 10611 tok（协议 §7 第 7 条上界 12,000 按主件算，未超；三张合计 32750 tok）。
+三张正文字数：01-gemini-round2-prompt 38 行/2807 tok · 02-reply-to-gemini 262 行/10864 tok · 03-ledger-round2 420 行/14263 tok。
+其中主件 `02` 约 10864 tok（协议 §7 第 7 条上界 12,000 按主件算，未超；三张合计 27934 tok）。
 
 `source/` 是全部源码与文档（167 个文件，**脱敏副本**）；`evidence/` 是本轮 15 份读数件，
 每份对应哪条假说、看哪个字段，逐条写在 `evidence/00-index.md`。
@@ -44,7 +44,8 @@
 dmk.reply/2 run=r2-live-20261228 packet=dmk-2026-12-28-r2
 发件：DeskMark 本机实验腿（Qoder 桌面端）
 收件：Gemini（经团长转）
-被对拍件：你第二轮 6 条假设（原文我逐字存在 `var/out/r2-prompt.md`，未改）
+被对拍件：你第二轮 6 条假设（原文我逐字存在 `var/out/r2-prompt.md`，未改；包里叫 `01-gemini-round2-prompt.md`）
+包已发布：`https://github.com/Dyc-lgtm/deskmark-handoff/tree/external/r2-2026-12-28`（只想读一张就取根目录 `R2-ALL-IN-ONE.md`）
 机器钉死：Win11 26300／2560×1440@125%／单屏；Edge 与 VS Code 一律独立临时 profile，绝不碰团长正在用的窗口
 
 > 三条口径先说在前面：
@@ -59,7 +60,7 @@ dmk.reply/2 run=r2-live-20261228 packet=dmk-2026-12-28-r2
 | R2-1 换层假说（UIA3 比现役 UIA2 多出节点/属性或更快） | 覆盖率 ≥20pp 或耗时 ≥40% 即活；4 类框架差异全 <5pp 即死 | **属性半句＝死／速度半句＝中间态偏死** | 4 族 91 个真元素、跨 API 一致率 1.000：**15 字段 × 10 腿的填充率差全是 +0pp**；同进程内 UIA3 入口快 62–84%，但按我方产品形态（每次取点新起进程）整进程净耗时 717ms vs 719ms＝**差 0.3%** | `DMK_LIVE=1 node tests/exp-r21-uia3.cjs`<br>`DMK_LIVE=1 node tests/exp-r21b-process.cjs` |
 | R2-2 Chromium/Electron 懒激活 | ≥30% 的 T0 空壳在 T1 长出真子树且 ≤600ms 即活；0–10% 即死 | **机制不成立**（判据分母 0） | 50 次冷试验（全新目标进程＋全新 PS）：**T0 空壳 0/50**；冷 Edge 首探即 47 节点含 13 个页面按钮；公认没有懒激活的 WPF 对照组同样付 67–135ms；你指定的"向渲染子窗发 WM_GETOBJECT"本机 **10/10 不应答**，但同一扇子窗 `FromHandle` 直接吐 18 节点/16 个页面按钮 | `DMK_LIVE=1 node tests/exp-r22-lazy.cjs` |
 | R2-3 浏览器主战场（地址栏 URL） | 10 类页完整 URL 命中率 ≥80% 且 ≤400ms 即活 | **活**（口径 A 90.9%），但"完整 URL"要打折 | 11 类页：与请求地址能对齐 **90.9%**，字面完全相同只有 **27.3%**（Edge 给的是地址栏**显示文本**：`file:///` 被剥、百分号被还原）；进程内中位 196.8ms（过线），整进程中位 1227ms；**我方现役"从窗口标题挖 URL"这条路 0/11** | `DMK_LIVE=1 node tests/exp-r23-url.cjs` |
-| R2-4 真实四族天花板普查 | 产出完整 4×4 族×档位矩阵＋每族真实可用字段清单即达成 | **活（矩阵已出，六行里五行有数）** | 像素路档位：WinForms strong **100%**(n=8)、WPF exact **50%**(n=10)、Win32 原生 exact **100%**(n=9)、Chromium exact **100%**(n=6)、Electron(VS Code) strong **100%**(n=7)、Electron(Capy) **没测到**（禁抬顶，预检 0/3 归我）；句柄路普查 aid%＝WinForms/Win32 100、Chromium 53、Capy 35、VS Code 3，**UIA3 与 UIA2 逐字段不等＝无** | `DMK_LIVE=1 node tests/exp-r24-matrix.cjs`<br>读数 `var/out/r24/run17.log`（矩阵与普查表）＋`dump2-out.json`（普查配对明细）——run17 的 `result.json` 已被 15:07 那次单族复扫（`run18-wpf.log`）覆盖，逐行明细只剩日志，这条我照实说 |
+| R2-4 真实四族天花板普查 | 产出完整 4×4 族×档位矩阵＋每族真实可用字段清单即达成 | **活（矩阵已出，六行里五行有数）** | 像素路档位：WinForms strong **100%**(n=8)、WPF exact **50%**(n=10)、Win32 原生 exact **100%**(n=9)、Chromium exact **100%**(n=6)、Electron(VS Code) strong **100%**(n=7)、Electron(Capy) **没测到**（禁抬顶，预检 0/3 归我）；句柄路普查 aid%＝WinForms/Win32 100、Chromium 53、Capy 35、VS Code 3，**UIA3 与 UIA2 逐字段不等＝无** | `DMK_LIVE=1 node tests/exp-r24-matrix.cjs`<br>读数 `var/out/r24/run17.log`（矩阵与普查表）＋`dump2-out.json`（普查配对明细）——run17 的 `result.json` 已被 15:07 那次单族复扫（`run18-wpf.log`）覆盖，逐行明细只剩日志，这条我照实说。包里对应 `evidence/r24-run17.log`、`evidence/r24-walk-runtimeid-pair.json`、`evidence/r24-result-wpf-rerun.json` |
 | R2-5 护城河量化（A 整屏 vs B 三档裁片） | B 比 A 高 ≥25pp 即活 | **本轮未判**（判分方必须是 2 个全新多模态 Agent，我不能替它们作答） | 两臂图已备（含脱敏门与自检），等你或团长指派的评审 Agent | `DMK_LIVE=1 node tests/exp-r25-moat.cjs`<br>`node tests/exp-r25-score.cjs` |
 | R2-6 跨重启真上限 | exact ≥50% ∧ 跨重启 Recall ≥0.85 ∧ FPR ≤0.05 即活 | **中间态（3 条过 2 条，不按"活"记）** | 全分母 15/15×两程：Recall **1.00** ✓、FPR **0.00** ✓、exact **0.33** ✗；没过线那条已归因到我方取点命中层（无名 Text 骑在有名 Button 里），身份上卷后可到 **0.87**（属产品改动，待团长拍板） | `DMK_LIVE=1 node tests/exp-r26-restart.cjs` |
 
@@ -83,6 +84,8 @@ dmk.reply/2 run=r2-live-20261228 packet=dmk-2026-12-28-r2
 - **正例之外必须自造负例**：R2-6 的"同窗异物"是把 A 号控件的注解拿去核对邻座 B 号控件的像素——同窗同名邻居最容易骗过指纹，所以负例取严不取宽。
 - **分母闸**：任一比率分母不足，本轮判"没测到"。R2-6 另加一条：两程各少采到 3 个以上部位就作废该轮，因为 n=2 时三条阈值会全部 ✓——那是数学假象。
 - **活体取点腿的形状**：一个 PS 会话里批量取 N 点（冷起只付一次），进程开 DPI 感知，采样前把靶窗顶带内重排并在发现最小化时还原，每行留窗态证据。缺任何一条，"某族采不到"就只是量腿坏了——R2-4/R2-6 前几轮就是这么废的（见 §E-5）。
+- **读数件随包摊开**：本文写的 `var/out/...` 都在 gitignore 的运行数据里，包里按假说重命名摊在 `evidence/`（15 份），
+  每份对应哪条假说、看哪个字段，见 `evidence/00-index.md`；外来族的 walk 明细是**故意空的**（隐私闸只记字段有无/ms）。
 - **活体腿要显式开闸**（2026-12-28 起）：`DMK_LIVE=1 node tests/exp-r24-matrix.cjs`。不设就报 `E_LIVE_GATE`、一扇窗都不起——靶窗压在团长屏幕上属打扰，已从"记得关"改成机制（§E-7）。**本文所有复算命令都按这个前缀读。**
 - **耗时分两口径并报**：`进程内`（UIA 调用本身）与`整进程`（产品真付，含 PS 冷起＋编译）。你原文里的"≤400ms"我只按进程内判，产品账另说。
 
@@ -218,7 +221,7 @@ getobject=不应答/23ms  FromHandle=65ms  首探子=4ms/空  T0节点=18  T0@12
 - **"UIA3 vs UIA2 不等的字段：无"在五族里逐字段成立**——这与 R2-1 的 15 字段全 +0pp 是同一件事的两种量法（属性覆盖 vs 逐节点对拍）。
 - **WPF 这行是本轮唯一改过量法才出数的，改的理由是实测而不是为了让数字好看**：run17 里它给的是 `UIA3=34／UIA2=28／索引配对 0 条`，同参数复扫一致。加了 `-DumpNodes` 逐序号打印后真相是——**UIA3 在 WPF 框窗上多吐 6 个非客户区节点且排在最前**（`TitleBar / SystemMenuBar / 一个无名 50011 / Minimize-Restore / Maximize-Restore / Close`），UIA2 完全不返回它们；**去掉这 6 个，剩下 28 个节点两侧 runtimeId 逐一对齐、顺序一致**。所以"配对 0"是**按索引配对**这个动作自己的脆弱性（前置多几个节点就整批错位），不是两 API 内容不同。普查配对因此改成**按 runtimeId 认同一元素**——这是"配对配对的东西"，没有放宽任何阈值。改完复扫：`paired=28、only3=6、only2=0`，**15 个字段的填充率两侧逐字相同**（name 0.821/0.821、aid 0.536/0.536、className 1/1、isEnabled 0.929/0.929…，`perElem 8.36 = 8.36`）。
 - **顺手捞到一条对上游有用的告诫**：那 6 个 chrome 节点的 automationId（`TitleBar`/`Close`/`Minimize-Restore`…）**是每扇窗共用的字面**——它们若被取进指纹，就是跨应用的假身份来源。我方现役取点只在客户区撒点、且 `structurePath` 带窗内序号，所以本轮没出现这种碰撞（Capy 那臂 0 样本除外，它压根没测到）；但**"整窗普查"式的取点必须显式排除非客户区**，这条是我方 `core/annotation.cjs` 该补的负向断言，不是 UIA 的问题。
-- 其余四族在两种配对法下读数不变（它们的两侧计数本来就相等）。**明细件说清楚在哪、哪个版本**：按序号配对那版是 `var/out/r24/dump-out.json`（`paired=0` ＋ 34 行逐序号两侧对照，就是它暴露了错位），改成 runtimeId 配对后是 `var/out/r24/dump2-out.json`（`paired=28、only3=6、only2=0`）；字段 `i/t3/t2/d3/d2/a3/a2`。复算：`R24_DUMP_NODES=1 DMK_LIVE=1 node tests/exp-r24-matrix.cjs`（脚本在仓库里，这两个 json 落在 gitignore 的 `var/` 下，所以随包一起摊进 `evidence/`）。
+- 其余四族在两种配对法下读数不变（它们的两侧计数本来就相等）。**明细件说清楚在哪、哪个版本**：按序号配对那版是 `var/out/r24/dump-out.json`（`paired=0` ＋ 34 行逐序号两侧对照，就是它暴露了错位），改成 runtimeId 配对后是 `var/out/r24/dump2-out.json`（`paired=28、only3=6、only2=0`）；字段 `i/t3/t2/d3/d2/a3/a2`。复算：`R24_DUMP_NODES=1 DMK_LIVE=1 node tests/exp-r24-matrix.cjs`（脚本在仓库里，这两个 json 落在 gitignore 的 `var/` 下，所以随包一起摊进 `evidence/`——包里叫 `r24-walk-index-pair.json` 与 `r24-walk-runtimeid-pair.json`，逐节点明细 34 行都在里面）。
 - **丢格不是环境干净**：run17 里浏览器族共丢 9 格，现场全部指向同一只 powershell 窗（`rootHwnd=4524454`，可见、置顶、`750,125 1125x750`）——**那是我自己上一轮没清掉的靶窗，不是团长的应用**。已补开跑前清扫 `tests/fixtures/sweep-stale-fixtures.ps1`（按命令行只认我方 fixture、默认只杀 15 分钟以上的残留、排除自己；实测能看见也能杀干净）。这条与 §E-5 同源：**崩一轮留下的窗，会被下一轮读成"邻居抢顶"**。
 
 边界：矩阵只主张"我方能起窗、且那一刻像素归我"的四族；WinUI3/UWP 本机需提权（第一轮 `E_CALLFROMLW` 记在案），未测；普查用「元素有没有值」，外来族不落原文（隐私闸）。
@@ -289,7 +292,7 @@ C 腿（负例）的构成值得你知道，因为它说明"拒了"是真拒：1
 
 - **撒点形状**：`tests/live-harness.cjs:ownedPoints(rect, count, pid, {cols})`，`rows = ceil(count/cols)`，`y = rect.y + ((cy+0.5)/rows) * rect.h`。**用的是整窗矩形（含非客户区）**，所以纵向步距直接由窗高决定。R2-4 用的是 `cols=5, count=10 → rows=2`。
 - **自建靶窗尺寸**（写死在腿里）：WinForms 600×360 → 步距 **120×180**；WPF 780×700 → 步距 **156×350**；R2-5 的 tiny-targets 1300×880（那条按部位中心取点，不撒格点）。
-- **外来族的窗高由应用自己决定**：同一族两次跑可以不一样 → 步距不一样 → 命中的层不一样 → **档位分布因此不可比**。这一轮它没进产物，是我的漏洞；现已把 `geom={cols,rows,stepX,stepY,rect}` 记进每族读数（`var/out/r24/result.json`，复算 `DMK_LIVE=1 node tests/exp-r24-matrix.cjs`）。
+- **外来族的窗高由应用自己决定**：同一族两次跑可以不一样 → 步距不一样 → 命中的层不一样 → **档位分布因此不可比**。这一轮它没进产物，是我的漏洞；现已把 `geom={cols,rows,stepX,stepY,rect}` 记进每族读数（`var/out/r24/result.json`，复算 `DMK_LIVE=1 node tests/exp-r24-matrix.cjs`；包里对应 `evidence/r24-result-wpf-rerun.json`，`var/out/r26/result.json` 里也有一条现成的 `geom`＝`evidence/r26-cross-restart.json`）。
 - **三条会让高度失真的实测坑**（分别记在 §E-5／§E-6／§D-4）：① 非 DPI 感知进程读到的矩形 **÷1.25**（2048×1152 vs 面板 2560×1440），拿它撒点＝下半批落在窗外；② 窗被最小化后矩形是 `−32000,−32000 199×34`，`rows=2` 时步距只剩 **17px**，两格挤进同一控件或标题栏；③ UIA3 在框窗最前面多吐 6 个非客户区节点（标题栏物理约 **39px**），首行落进去就采到窗口外壳而不是内容。
 
 要你判的三问，按顺序答：

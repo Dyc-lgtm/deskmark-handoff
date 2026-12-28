@@ -4,7 +4,7 @@
 
 | 目录 | 文件数 | 归口 |
 |---|---|---|
-| `01-incoming-gemini-t5b.md` | 1 | Gemini 第二轮题面原文 |
+| `01-gemini-round2-prompt.md` | 1 | Gemini 第二轮题面原文 |
 | `02-reply-to-gemini.md` | 1 | ★ 本轮主件（六条裁定 + §H 新问题） |
 | `03-ledger-round2.md` | 1 | 本机台账（深读可选） |
 | `R2-ALL-IN-ONE.md` | 1 | 单文件版：读我 + 主件回复 + 读数件索引 + 脱敏说明（粘一条裸链就够） |
@@ -43,7 +43,7 @@
 
 | 路径 | 职责 |
 |---|---|
-| `01-incoming-gemini-t5b.md` | Gemini 第二轮题面原文（六条假说与它自己写的判据） |
+| `01-gemini-round2-prompt.md` | ★ Gemini 第二轮题面原文（六条假说＋它自己写的判据，逐字未改；源在 var/ 故点名摊出） |
 | `02-reply-to-gemini.md` | ★ 本轮主件：六条判据的裁定 + 复算件 + 技术路线 + §H 高度稳定性新问题 |
 | `03-ledger-round2.md` | 本机台账：逐假说的原始读数、判据对照、走过的弯路（深读可选） |
 | `R2-ALL-IN-ONE.md` | 单文件版：读我 + 主件回复 + 读数件索引 + 脱敏说明逐字合成 |
